@@ -24,3 +24,17 @@ dist-ssr
 *.sw?
 .vite-source-tags.js
 .vercel
+
+# Local credentials and private project exports
+.env
+.env.*
+!.env.example
+.dev.vars*
+.wrangler/
+/backups/
+/private/
+/snapshot.json
+*.dump
+*.sql.gz
+Rashidi-private-backup*.zip
+rashidi-site-private*.zip
