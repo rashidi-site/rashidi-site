@@ -35,8 +35,10 @@ function mapMessageRecord(record: MessageRecord): MessageItem {
 export async function createMessage(payload: Omit<MessageItem, "id" | "is_read" | "created_at">): Promise<void> {
   const { error } = await supabase.from("messages").insert([
     {
-      ...payload,
-      is_read: false,
+      name: payload.name,
+      email: payload.email,
+      subject: payload.subject,
+      message: payload.message,
     },
   ]);
 

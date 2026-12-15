@@ -3,6 +3,7 @@ import { supabase } from "../../lib/supabase";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { Lock, Pen, Eye, EyeOff } from "lucide-react";
+import Recovery from "./Recovery";
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -12,6 +13,9 @@ export default function AdminLogin() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [forgot, setForgot] = useState(false);
+  const reset = window.location.pathname === "/admin/reset-password";
+  if (forgot || reset) return <Recovery reset={reset} />;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -132,9 +136,8 @@ export default function AdminLogin() {
             </motion.button>
           </form>
 
-          <p className="text-center text-amber-200/40 text-sm mt-6">
-            Supabase Admin Login
-          </p>
+          <button type="button" disabled={isSubmitting} onClick={() => setForgot(true)}
+            className="w-full text-amber-300 text-sm mt-6">Forgot password?</button>
         </div>
       </motion.div>
     </div>

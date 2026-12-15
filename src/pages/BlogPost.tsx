@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, User, ArrowLeft, Heart, Share2, MessageCircle } from 'lucide-react';
-import { getBlogPostBySlug, getPublishedBlogPosts, updateBlogPostViews, type BlogPostItem } from '../services/blogService';
+import { getBlogPostBySlug, getPublishedBlogPosts, type BlogPostItem } from '../services/blogService';
 
 function formatDate(value: string): string {
   const date = new Date(value);
@@ -51,14 +51,6 @@ export default function BlogPost() {
         }
 
         setPost(blogPost);
-
-        try {
-          const nextViews = blogPost.views + 1;
-          await updateBlogPostViews(blogPost.id, nextViews);
-          setPost((prev) => (prev ? { ...prev, views: nextViews } : prev));
-        } catch (viewError) {
-          console.error('Failed to update view count:', viewError);
-        }
 
         try {
           const allPosts = await getPublishedBlogPosts();

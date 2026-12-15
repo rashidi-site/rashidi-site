@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, Eye, ImageOff, Pencil, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ImageOff, Pencil, Trash2 } from "lucide-react";
 import type { Quote } from "../../types/quotes";
 
 type SortField = "quote" | "category" | "status" | "featured" | "likes" | "views" | "created_at";
