@@ -1,4 +1,5 @@
-import { ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 
@@ -18,14 +19,14 @@ export default function ProtectedRoute({
         data: { session },
       } = await supabase.auth.getSession();
 
-      setAuthenticated(!!session);
+      setAuthenticated(session?.user.app_metadata?.role === "admin");
       setLoading(false);
     };
 
     void checkSession();
 
     const { data: subscription } = supabase.auth.onAuthStateChange((_event, session) => {
-      setAuthenticated(Boolean(session));
+      setAuthenticated(session?.user.app_metadata?.role === "admin");
       setLoading(false);
     });
 
