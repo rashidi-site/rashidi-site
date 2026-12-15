@@ -53,7 +53,7 @@ export default function Recovery({ reset }: { reset: boolean }) {
   }
 
   const input = "block w-full rounded-xl p-3 bg-slate-800 text-white mt-2";
-  return <main className="min-h-screen bg-slate-950 text-amber-100 flex items-center justify-center px-4" dir="ltr">
+  return <main className="min-h-screen pt-24 pb-10 bg-slate-950 text-amber-100 flex items-center justify-center px-4" dir="ltr">
     <section className="w-full max-w-md rounded-2xl border border-amber-500/30 bg-slate-900 p-8 space-y-6">
       <h1 className="text-2xl text-amber-400">{reset ? "Set a new password" : "Forgot password?"}</h1>
       {phase === "checking" && <p>Checking recovery link…</p>}

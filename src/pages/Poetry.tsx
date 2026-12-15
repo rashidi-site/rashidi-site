@@ -1,6 +1,7 @@
+import ReadingActions from '../components/ReadingActions';
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, CalendarDays, Eye, Filter, Heart, ImageOff, Search, Sparkles } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Filter, Search, Sparkles } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { getPoetryBySlug, getPublishedPoetry } from '../services/poetryService';
 import type { Poetry } from '../types/poetry';
@@ -205,21 +206,14 @@ export default function Poetry() {
                 <p className="mt-3 text-lg text-amber-200/70">By {selectedPoem.author}</p>
               </div>
 
-              <div className="grid gap-8 p-8 sm:p-10 lg:grid-cols-[1.2fr_0.8fr]">
-                <div>
-                  {selectedPoem.cover_image ? (
+              <div className="mx-auto max-w-4xl space-y-6 p-8 sm:p-10">
+                {selectedPoem.cover_image && (
                     <img
                       src={selectedPoem.cover_image}
                       alt={selectedPoem.title}
                       className="h-72 w-full rounded-3xl border border-amber-500/10 object-cover shadow-lg shadow-black/20"
                     />
-                  ) : (
-                    <div className="flex h-72 w-full items-center justify-center rounded-3xl border border-dashed border-amber-500/20 bg-slate-800/50 text-amber-400/60">
-                      <ImageOff className="h-10 w-10" />
-                    </div>
                   )}
-                </div>
-
                 <div className="space-y-6">
                   <div className="rounded-3xl border border-amber-500/10 bg-slate-950/50 p-6">
                     <div className="flex flex-wrap items-center gap-4 text-sm text-amber-200/70">
@@ -227,14 +221,7 @@ export default function Poetry() {
                         <CalendarDays className="h-4 w-4" />
                         {formatDate(selectedPoem.created_at)}
                       </div>
-                      <div className="flex items-center gap-2">
-                        <Heart className="h-4 w-4" />
-                        {selectedPoem.likes} likes
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Eye className="h-4 w-4" />
-                        {selectedPoem.views} views
-                      </div>
+                      <ReadingActions key={selectedPoem.id} title={selectedPoem.title} path={"/poetry/"+selectedPoem.slug}/>
                     </div>
                   </div>
 
@@ -252,7 +239,7 @@ export default function Poetry() {
                       <h2 className="text-sm font-semibold uppercase tracking-[0.3em] text-amber-400/80">
                         English Translation
                       </h2>
-                      <p className="mt-3 leading-8 text-amber-100/80">
+                      <p dir="ltr" className="mt-3 leading-8 text-amber-100/80">
                         {selectedPoem.english_translation}
                       </p>
                     </div>
@@ -363,17 +350,13 @@ export default function Poetry() {
                 whileHover={{ y: -6, scale: 1.01 }}
                 className="group overflow-hidden rounded-[1.75rem] border border-amber-500/10 bg-slate-900/60 backdrop-blur-xl"
               >
-                <div className="relative h-48 overflow-hidden">
-                  {poem.cover_image ? (
+                <div className={poem.cover_image ? "relative h-48 overflow-hidden" : "relative h-14"}>
+                  {poem.cover_image && (
                     <img
                       src={poem.cover_image}
                       alt={poem.title}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-amber-500/10 to-slate-800/80 text-amber-400/60">
-                      <ImageOff className="h-8 w-8" />
-                    </div>
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
                   <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-amber-500/20 bg-slate-950/70 px-3 py-1 text-xs font-medium text-amber-300">
@@ -390,11 +373,9 @@ export default function Poetry() {
                         Featured
                       </span>
                     ) : (
-                      <span className="text-sm text-amber-200/50">Standard</span>
+                      null
                     )}
-                    <span className="inline-flex items-center gap-1 text-amber-400/70">
-                      <Heart className="h-4 w-4" /> {poem.likes}
-                    </span>
+
                   </div>
 
                   <h3
@@ -417,10 +398,7 @@ export default function Poetry() {
                       <CalendarDays className="h-4 w-4" />
                       {formatDate(poem.created_at)}
                     </div>
-                    <div className="flex items-center gap-2 text-amber-400/80">
-                      <Eye className="h-4 w-4" />
-                      {poem.views}
-                    </div>
+                    <ReadingActions compact path={"/poetry/"+poem.slug} title={poem.title}/>
                   </div>
 
                   <button
@@ -428,7 +406,7 @@ export default function Poetry() {
                     onClick={() => handleReadMore(poem)}
                     className="mt-6 inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/10 px-4 py-2 text-sm font-medium text-amber-300 transition-colors hover:border-amber-500/40 hover:bg-amber-500/20"
                   >
-                    Read More
+                    مکمل پڑھیں
                     <ArrowLeft className="h-4 w-4 rotate-180" />
                   </button>
                 </div>

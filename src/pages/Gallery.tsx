@@ -43,6 +43,14 @@ export default function Gallery() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!selectedImage) return;
+    const close = (e: KeyboardEvent) => { if (e.key === "Escape") setSelectedImage(null); };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", close);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", close); };
+  }, [selectedImage]);
+
   const categories = useMemo(() => {
     const uniqueCategories = Array.from(
       new Set(images.map((img) => img.category).filter(Boolean)),
@@ -159,6 +167,8 @@ export default function Gallery() {
                 transition={{ delay: i * 0.05 }}
                 whileHover={{ scale: 1.02 }}
                 className="group relative aspect-square cursor-pointer overflow-hidden rounded-2xl"
+                role="button" tabIndex={0} aria-label={image.title}
+                onKeyDown={e => { if (e.key === "Enter" || e.key === " ") {e.preventDefault(); openLightbox(image, i)} }}
                 onClick={() => openLightbox(image, i)}
               >
                 <img
@@ -197,17 +207,17 @@ export default function Gallery() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 backdrop-blur-xl"
+            role="dialog" aria-modal="true" aria-label={selectedImage.title} className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/95 backdrop-blur-xl"
             onClick={() => setSelectedImage(null)}
           >
-            <button
+            <button autoFocus aria-label="بند کریں"
               onClick={() => setSelectedImage(null)}
               className="absolute right-6 top-6 z-10 rounded-full bg-amber-500/10 p-3 text-amber-400 transition-colors hover:bg-amber-500/20"
             >
               <X className="h-6 w-6" />
             </button>
 
-            <button
+            <button hidden={filteredImages.length < 2} aria-label="پچھلی تصویر"
               onClick={(e) => {
                 e.stopPropagation();
                 navigateImage('prev');
@@ -217,7 +227,7 @@ export default function Gallery() {
               <ChevronLeft className="h-6 w-6" />
             </button>
 
-            <button
+            <button hidden={filteredImages.length < 2} aria-label="اگلی تصویر"
               onClick={(e) => {
                 e.stopPropagation();
                 navigateImage('next');
@@ -232,12 +242,12 @@ export default function Gallery() {
               animate={{ scale: 1 }}
               exit={{ scale: 0.9 }}
               onClick={(e) => e.stopPropagation()}
-              className="mx-4 max-w-5xl"
+              className="mx-4 max-h-[90dvh] overflow-y-auto max-w-5xl"
             >
               <img
                 src={selectedImage.src}
                 alt={selectedImage.title}
-                className="max-h-[75vh] max-w-full rounded-xl object-contain"
+                className="max-h-[65dvh] max-w-full rounded-xl object-contain"
               />
               <div className="mt-4 text-center">
                 <h3

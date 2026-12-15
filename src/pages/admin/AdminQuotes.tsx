@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pen, Plus, LogOut, X } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import QuoteFilters, { type QuoteFeaturedFilter, type QuoteStatusFilter } from "../../components/quotes/QuoteFilters";
 import QuoteTable from "../../components/quotes/QuoteTable";
 import QuoteForm from "../../components/quotes/QuoteForm";
@@ -19,7 +19,8 @@ export default function AdminQuotes() {
   const [selectedStatus, setSelectedStatus] = useState<QuoteStatusFilter>("");
   const [selectedFeatured, setSelectedFeatured] = useState<QuoteFeaturedFilter>("all");
   const [loading, setLoading] = useState(true);
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const location = useLocation();
+  const [isFormOpen, setIsFormOpen] = useState(location.state?.create === true);
   const [editingQuote, setEditingQuote] = useState<Quote | null>(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [quoteToDelete, setQuoteToDelete] = useState<Quote | null>(null);
@@ -35,7 +36,7 @@ export default function AdminQuotes() {
        getAllQuotes(),
        getQuoteCategories(),
        ]);
-    console.log("Categories:", categories);
+
       setQuotes(quotes);
       setCategories(categories);
     } catch (error) {

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { BookOpen, Quote, Image, FileText, Mail, Users, LogOut, Pen, Plus } from 'lucide-react';
+import { BookOpen, Quote, Image, FileText, Mail, LogOut, Pen, Plus } from 'lucide-react';
 import { getAllBlogPosts } from '../../services/blogService';
 import { getAllGallery } from '../../services/galleryService';
 import { getMessages } from '../../services/messageService';
@@ -59,7 +59,6 @@ export default function AdminDashboard() {
     { icon: Image, label: 'Gallery', value: counts.gallery, color: 'from-orange-500 to-red-500' },
     { icon: FileText, label: 'Blog Posts', value: counts.blog, color: 'from-red-500 to-pink-500' },
     { icon: Mail, label: 'Messages', value: counts.messages, color: 'from-pink-500 to-purple-500' },
-    { icon: Users, label: 'Subscribers', value: 1250, color: 'from-purple-500 to-indigo-500' },
   ];
 
   const menuItems = [
@@ -96,14 +95,15 @@ export default function AdminDashboard() {
       </div>
 
       <div className="mx-auto mb-12 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
           {stats.map((stat, index) => (
             <motion.div key={index} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }} whileHover={{ y: -5 }} className="rounded-2xl border border-amber-500/10 bg-slate-900/50 p-6 text-center backdrop-blur-xl transition-all hover:border-amber-500/30">
+              <Link className="block" to={menuItems[index].path}>
               <div className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r ${stat.color}`}>
                 <stat.icon className="h-6 w-6 text-slate-950" />
               </div>
               <p className="mb-1 text-3xl font-bold text-amber-400">{stat.value}</p>
-              <p className="text-sm text-amber-200/60">{stat.label}</p>
+              <p className="text-sm text-amber-200/60">{stat.label}</p></Link>
             </motion.div>
           ))}
         </motion.div>
@@ -118,7 +118,7 @@ export default function AdminDashboard() {
             { path: '/admin/gallery', label: 'Upload Image', labelUrdu: 'تصویر اپلوڈ', color: 'from-orange-500 to-red-500' },
             { path: '/admin/blog', label: 'New Blog Post', labelUrdu: 'بلاگ پوسٹ', color: 'from-red-500 to-pink-500' },
           ].map((action, index) => (
-            <motion.button key={index} type="button" whileHover={{ scale: 1.02, y: -5 }} whileTap={{ scale: 0.98 }} onClick={() => navigate(action.path)} className={`flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r ${action.color} p-6 font-semibold text-slate-950 shadow-lg`}>
+            <motion.button key={index} type="button" whileHover={{ scale: 1.02, y: -5 }} whileTap={{ scale: 0.98 }} onClick={() => navigate(action.path, { state: { create: true } })} className={`flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r ${action.color} p-6 font-semibold text-slate-950 shadow-lg`}>
               <Plus className="h-5 w-5" />
               <span style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>{action.labelUrdu}</span>
             </motion.button>

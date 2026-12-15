@@ -1,7 +1,8 @@
+import ReadingActions from '../components/ReadingActions';
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Search, Share2, X, Facebook, MessageCircle, Send } from 'lucide-react';
-import { getPublishedQuotes, getQuoteCategories } from '../services/quoteService';
+import { getPublishedQuotes } from '../services/quoteService';
 import type { Quote } from '../types/quotes';
 
 export default function IslamicQuotes() {
@@ -21,11 +22,13 @@ export default function IslamicQuotes() {
       setError(null);
 
       try {
-        const [quoteData, categoryData] = await Promise.all([getPublishedQuotes(), getQuoteCategories()]);
+        const quoteData = await getPublishedQuotes();
 
         if (isMounted) {
           setQuotes(quoteData);
-          setCategories(categoryData);
+          setCategories([...new Set(quoteData.map(q => q.category).filter(Boolean))]);
+          const id = new URLSearchParams(location.search).get("id");
+          setSelectedQuote(quoteData.find(q => String(q.id) === id) ?? null);
         }
       } catch (loadError) {
         if (isMounted) {
@@ -62,19 +65,29 @@ export default function IslamicQuotes() {
     });
   }, [quotes, searchQuery, selectedCategory]);
 
+  useEffect(() => {
+    if (!selectedQuote) return;
+    const close = (e: KeyboardEvent) => { if (e.key === "Escape") setSelectedQuote(null); };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", close);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", close); };
+  }, [selectedQuote]);
+
+  const quotePath = (quote: Quote) => "/quotes?id=" + encodeURIComponent(quote.id);
+  const quoteUrl = (quote: Quote) => encodeURIComponent(location.origin + quotePath(quote));
   const shareToFacebook = (quote: Quote) => {
     const text = encodeURIComponent(`${quote.quote}\n\n${quote.source ?? quote.author}`);
-    window.open(`https://www.facebook.com/sharer/sharer.php?quote=${text}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${quoteUrl(quote)}&quote=${text}`, '_blank', 'noopener,noreferrer');
   };
 
   const shareToWhatsApp = (quote: Quote) => {
     const text = encodeURIComponent(`${quote.quote}\n\n${quote.author}\n\n${quote.source ?? ''}`);
-    window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/?text=${quoteUrl(quote)}%0A${text}`, '_blank', 'noopener,noreferrer');
   };
 
   const shareToTelegram = (quote: Quote) => {
     const text = encodeURIComponent(`${quote.quote}\n\n${quote.author}\n\n${quote.source ?? ''}`);
-    window.open(`https://t.me/share/url?url=${text}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://t.me/share/url?url=${quoteUrl(quote)}&text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -139,9 +152,9 @@ export default function IslamicQuotes() {
                   <p className="mb-4 text-sm italic text-amber-100/50">“{quote.author}”</p>
                   <div className="flex items-center justify-between border-t border-amber-500/10 pt-4">
                     <span className="text-sm font-semibold text-amber-500" style={{ fontFamily: 'Amiri, serif' }}>
-                      {quote.source ?? 'Islamic Wisdom'}
+                      {quote.source}
                     </span>
-                    <button className="rounded-lg bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20">
+                    <button aria-label="اقتباس کھولیں" onClick={event => {event.stopPropagation(); setSelectedQuote(quote)}} className="rounded-lg bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20">
                       <Share2 className="h-4 w-4" />
                     </button>
                   </div>
@@ -153,13 +166,13 @@ export default function IslamicQuotes() {
       </div>
 
       {selectedQuote && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-xl" onClick={() => setSelectedQuote(null)}>
-          <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} onClick={(event) => event.stopPropagation()} className="relative w-full max-w-2xl rounded-2xl border border-amber-500/20 bg-gradient-to-b from-slate-900 to-slate-950 p-8 shadow-2xl">
-            <button onClick={() => setSelectedQuote(null)} className="absolute right-4 top-4 rounded-full bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label="اقتباس" className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-xl" onClick={() => setSelectedQuote(null)}>
+          <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} onClick={(event) => event.stopPropagation()} className="relative max-h-[90dvh] overflow-y-auto w-full max-w-2xl rounded-2xl border border-amber-500/20 bg-gradient-to-b from-slate-900 to-slate-950 p-8 shadow-2xl">
+            <button autoFocus aria-label="بند کریں" onClick={() => setSelectedQuote(null)} className="absolute right-4 top-4 rounded-full bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20">
               <X className="h-5 w-5" />
             </button>
 
-            <div className="mb-6">
+            <div className="mb-6 pr-12">
               <span className="rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 text-sm text-amber-400" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
                 {selectedQuote.category}
               </span>
@@ -173,10 +186,11 @@ export default function IslamicQuotes() {
 
             <p className="mb-4 text-center text-lg italic text-amber-100/60">“{selectedQuote.author}”</p>
             <p className="mb-8 text-center font-semibold text-amber-500" style={{ fontFamily: 'Amiri, serif' }}>
-              {selectedQuote.source ?? 'Islamic Wisdom'}
+              {selectedQuote.source}
             </p>
 
-            <div className="flex items-center justify-center gap-4 border-t border-amber-500/10 pt-6">
+            <div className="flex flex-wrap items-center justify-center gap-2 border-t border-amber-500/10 pt-6">
+              <ReadingActions compact path={quotePath(selectedQuote)} title={selectedQuote.author} text={selectedQuote.quote+" — "+selectedQuote.author}/>
               <button onClick={() => shareToFacebook(selectedQuote)} className="flex items-center gap-2 rounded-lg bg-blue-600/20 px-4 py-2 text-blue-400 transition-colors hover:bg-blue-600/30">
                 <Facebook className="h-5 w-5" />
                 Facebook

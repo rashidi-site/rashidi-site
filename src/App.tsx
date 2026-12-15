@@ -1,8 +1,9 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { lazy, Suspense, useState, useEffect } from 'react';
+import { lazy, Suspense } from 'react';
 import { AnimatePresence } from 'framer-motion';
 
 // Pages
+const Saved = lazy(() => import('./pages/Saved'));
 const Home = lazy(() => import('./pages/Home'));
 const Poetry = lazy(() => import('./pages/Poetry'));
 const IslamicQuotes = lazy(() => import('./pages/IslamicQuotes'));
@@ -34,30 +35,6 @@ import ProtectedRoute from './components/ProtectedRoute';
 import { ThemeProvider } from './context/ThemeContext';
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 1500);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (isLoading) {
-    return (
-      <div className="fixed inset-0 bg-gradient-to-br from-slate-950 via-amber-950 to-slate-950 flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-20 h-20 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mb-6 mx-auto" />
-          <h1
-            className="text-3xl font-bold bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 bg-clip-text text-transparent"
-            style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
-          >
-            عبدالواحد راشدی
-          </h1>
-          <p className="text-amber-200/60 mt-2">Loading...</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <ThemeProvider>
       <Router>
@@ -67,7 +44,7 @@ export default function App() {
           <Suspense fallback={<div className="min-h-screen pt-24 text-center text-amber-200" role="status">Loading page…</div>}>
           <AnimatePresence mode="wait">
             <Routes>
-              {/* Public Routes */}
+              <Route path="/saved" element={<Saved />} />
               <Route path="/" element={<Home />} />
               <Route path="/poetry" element={<Poetry />} />
               <Route path="/poetry/:slug" element={<Poetry />} />

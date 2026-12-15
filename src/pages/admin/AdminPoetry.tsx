@@ -1,7 +1,7 @@
 ﻿import { motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pen, Plus, LogOut, X } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import PoetryFilters, { type PoetryFeaturedFilter, type PoetryStatusFilter } from "../../components/poetry/PoetryFilters";
 import PoetryTable from "../../components/poetry/PoetryTable";
 import PoetryForm from "../../components/poetry/PoetryForm";
@@ -19,7 +19,8 @@ export default function AdminPoetry() {
   const [selectedStatus, setSelectedStatus] = useState<PoetryStatusFilter>("");
   const [selectedFeatured, setSelectedFeatured] = useState<PoetryFeaturedFilter>("all");
   const [loading, setLoading] = useState(true);
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const location = useLocation();
+  const [isFormOpen, setIsFormOpen] = useState(location.state?.create === true);
   const [editingPoem, setEditingPoem] = useState<Poetry | null>(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [poemToDelete, setPoemToDelete] = useState<Poetry | null>(null);
@@ -36,7 +37,7 @@ export default function AdminPoetry() {
        getPoetryCategories(),
      ]);
 
-console.log("Categories:", categoryData);
+
 
       setPoems(poetryData);
       setCategories(categoryData);
@@ -155,7 +156,7 @@ console.log("Categories:", categoryData);
       await refreshPoetry();
     } catch (error) {
       console.error("FULL ERROR:", error);
-      alert(JSON.stringify(error));
+      alert("Could not save changes. Please try again.");
       console.error("Unable to delete poetry.", error);
       setFeedback({ type: "error", message: "Failed to delete poetry." });
     } finally {

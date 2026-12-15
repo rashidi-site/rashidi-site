@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 
 export default function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -30,8 +33,8 @@ export default function ScrollToTop() {
           exit={{ opacity: 0, scale: 0.5 }}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 w-14 h-14 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 flex items-center justify-center shadow-2xl shadow-amber-500/40"
+          aria-label="اوپر جائیں" onClick={scrollToTop}
+          className="fixed bottom-4 left-4 z-30 w-11 h-11 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 flex items-center justify-center shadow-2xl shadow-amber-500/40"
         >
           <ArrowUp className="w-6 h-6" />
         </motion.button>

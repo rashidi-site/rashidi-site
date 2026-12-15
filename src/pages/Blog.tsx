@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ArrowRight, User, Search } from 'lucide-react';
-import { getPublishedBlogPosts, getFeaturedBlogPosts, type BlogPostItem } from '../services/blogService';
+import { getPublishedBlogPosts, type BlogPostItem } from '../services/blogService';
 
 function formatDate(value: string): string {
   const date = new Date(value);
@@ -22,7 +22,6 @@ function estimateReadTime(content: string): string {
 
 export default function Blog() {
   const [posts, setPosts] = useState<BlogPostItem[]>([]);
-  const [featuredPosts, setFeaturedPosts] = useState<BlogPostItem[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
   const [loading, setLoading] = useState(true);
@@ -36,14 +35,11 @@ export default function Blog() {
       setError(null);
 
       try {
-        const [allPosts, featured] = await Promise.all([
-          getPublishedBlogPosts(),
-          getFeaturedBlogPosts(),
-        ]);
+        const allPosts = await getPublishedBlogPosts();
 
         if (isMounted) {
           setPosts(allPosts);
-          setFeaturedPosts(featured);
+
         }
       } catch (loadError) {
         if (isMounted) {
@@ -89,10 +85,8 @@ export default function Blog() {
     });
   }, [posts, searchQuery, selectedCategory]);
 
-  const featuredArticle = featuredPosts.length > 0 ? featuredPosts[0] : posts[0] ?? null;
-  const remainingPosts = featuredArticle
-    ? posts.filter((p) => p.id !== featuredArticle.id)
-    : posts;
+  const featuredArticle = filteredPosts.find(post => post.featured) ?? filteredPosts[0];
+  const remainingPosts = filteredPosts.filter(post => post.id !== featuredArticle?.id);
 
   return (
     <div className="min-h-screen pb-16 pt-24">
@@ -143,7 +137,7 @@ export default function Blog() {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search blog posts..."
+                    dir="ltr" placeholder="Search blog posts..."
                     className="w-full rounded-xl border border-amber-500/20 bg-slate-900/50 py-3 pl-12 pr-4 text-white placeholder-amber-200/40 outline-none transition-colors focus:border-amber-500"
                   />
                 </div>
@@ -175,15 +169,11 @@ export default function Blog() {
                       <img
                         src={featuredArticle.cover_image}
                         alt={featuredArticle.title}
-                        className="h-[400px] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-[clamp(12rem,40vw,26rem)] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                    ) : (
-                      <div className="flex h-[400px] w-full items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500/10 to-slate-800/80">
-                        <span className="text-amber-400/40">No cover image</span>
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-8">
+                    ) : null}
+
+                    <div className="relative bg-slate-900 p-8">
                       <span
                         className="mb-4 inline-block rounded-full bg-amber-500/20 px-3 py-1 text-sm text-amber-400"
                         style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
@@ -202,7 +192,7 @@ export default function Blog() {
                       >
                         {featuredArticle.excerpt}
                       </p>
-                      <div className="flex items-center gap-6 text-sm text-amber-200/60">
+                      <div className="flex flex-wrap items-center gap-3 text-sm text-amber-200/60">
                         <span className="flex items-center gap-2">
                           <User className="h-4 w-4" />
                           {featuredArticle.author}
@@ -228,7 +218,7 @@ export default function Blog() {
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {(featuredArticle ? remainingPosts.filter((p) => filteredPosts.some((fp) => fp.id === p.id)) : filteredPosts).map(
+                {remainingPosts.map(
                   (post, i) => (
                     <motion.div
                       key={post.id}
@@ -245,11 +235,7 @@ export default function Blog() {
                               className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                               loading="lazy"
                             />
-                          ) : (
-                            <div className="flex h-48 w-full items-center justify-center rounded-t-2xl bg-gradient-to-br from-amber-500/10 to-slate-800/80">
-                              <span className="text-amber-400/40">No cover image</span>
-                            </div>
-                          )}
+                          ) : null}
                           <div className="p-6">
                             <span
                               className="mb-3 inline-block rounded-full bg-amber-500/10 px-3 py-1 text-xs text-amber-400"

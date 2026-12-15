@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../lib/supabase';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Edit, Trash2, Search, Pen, LogOut, Upload, X } from 'lucide-react';
 import { deleteGalleryItem, getAllGallery } from '../../services/galleryService';
@@ -14,7 +14,8 @@ export default function AdminGallery() {
   const [selectedCategory, setSelectedCategory] = useState('');
   const [images, setImages] = useState<GalleryItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const location = useLocation();
+  const [isFormOpen, setIsFormOpen] = useState(location.state?.create === true);
   const [editingItem, setEditingItem] = useState<GalleryItem | null>(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<GalleryItem | null>(null);
@@ -82,7 +83,7 @@ export default function AdminGallery() {
   };
 
   const handleCreate = () => {
-  console.log("Upload button clicked");
+
   setEditingItem(null);
   setIsFormOpen(true);
 };

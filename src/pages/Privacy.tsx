@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function Privacy() {
   return (
-    <div className="min-h-screen pt-24 pb-16">
+    <div dir="ltr" className="min-h-screen pt-24 pb-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -33,9 +33,8 @@ export default function Privacy() {
                 We may collect information about you in a variety of ways:
               </p>
               <ul className="list-disc list-inside text-amber-100/70 space-y-2">
-                <li>Personal Data: Name, email address, and contact information when you subscribe to our newsletter or contact us.</li>
-                <li>Usage Data: Information about how you interact with our website, including pages visited and time spent.</li>
-                <li>Device Data: Information about your device, browser type, and IP address.</li>
+                <li>Personal Data: Name, email address, and contact information when you contact us.</li>
+                <li>Hosting providers may process technical request information such as your IP address.</li>
               </ul>
             </section>
 
@@ -45,17 +44,16 @@ export default function Privacy() {
                 We use the information we collect to:
               </p>
               <ul className="list-disc list-inside text-amber-100/70 space-y-2">
-                <li>Send you newsletters and updates about new poetry and content</li>
+                <li>Save reading preferences and bookmarks locally in your browser</li>
                 <li>Respond to your inquiries and provide customer support</li>
                 <li>Improve our website and user experience</li>
-                <li>Analyze usage patterns to enhance our content</li>
               </ul>
             </section>
 
             <section className="p-6 rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-amber-500/10">
               <h2 className="text-2xl font-bold text-amber-400 mb-4">Contact Us</h2>
               <p className="text-amber-100/70 leading-relaxed">
-                If you have any questions about this Privacy Policy, please contact us at: info@abdulwahed.com
+                If you have any questions about this Privacy Policy, please contact us via the <a className="underline" href="/contact">contact form</a>.
               </p>
             </section>
           </div>

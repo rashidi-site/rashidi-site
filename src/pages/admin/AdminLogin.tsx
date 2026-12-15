@@ -46,7 +46,7 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-slate-950 via-amber-950/20 to-slate-950">
+    <div dir="ltr" className="min-h-screen pt-24 pb-10 flex items-center justify-center px-4 bg-gradient-to-br from-slate-950 via-amber-950/20 to-slate-950">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -82,7 +82,7 @@ export default function AdminLogin() {
                 required
                 disabled={isSubmitting}
                 className="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-amber-500/20 text-white placeholder-amber-200/40 focus:outline-none focus:border-amber-500 transition-colors"
-                placeholder="admin@abdulwahed.com"
+                placeholder="Email"
               />
             </div>
 
@@ -105,7 +105,7 @@ export default function AdminLogin() {
 
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(!showPassword)}
                   disabled={isSubmitting}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-amber-400/60 hover:text-amber-400"
                 >

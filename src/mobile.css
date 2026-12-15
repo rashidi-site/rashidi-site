@@ -1,0 +1,83 @@
+/* Keep both themes on the same components and preserve contrast on gold controls. */
+.day {
+  color-scheme: light;
+  --color-slate-950: #fffaf0;
+  --color-slate-900: #fffdf8;
+  --color-slate-800: #f3ebdd;
+  --color-amber-950: #fae5bc;
+  --color-amber-100: #261c13;
+  --color-amber-200: #392916;
+  --color-amber-300: #774408;
+  --color-amber-400: #824500;
+  --color-amber-500: #aa6007;
+  --color-yellow-400: #b97604;
+  --color-yellow-500: #ce8113;
+  --color-white: #23180e;
+}
+.day :is(.text-slate-950,button.text-slate-950) {color:#181208}
+.day :is(.from-amber-500,.bg-amber-400):not(.bg-clip-text) {
+  --color-amber-500:#f6ae28; --color-amber-400:#ffc449; --color-yellow-500:#f4be38;
+}
+.day [class*="text-amber-1"],.day [class*="text-amber-2"] {color:#493821}
+.day .bg-clip-text {background-image:none;color:#814100}
+.day :is(input,select,textarea)::placeholder {color:#665541}
+.day :is(.text-blue-400,.text-sky-400) {color:#185681}
+.day :is(.text-green-400,.text-emerald-400) {color:#166345}
+.day .text-red-400 {color:#a42525}
+.night {color-scheme:dark}
+html {scroll-padding-top:6rem}
+body {overflow-wrap:anywhere}
+#root {overflow-x:clip}
+button:not(:disabled),select {cursor:pointer}
+button:not(.h-2),nav a,footer a {min-height:44px}
+button:not(.h-2) {min-width:44px}
+footer a {display:inline-flex;align-items:center}
+button svg {flex-shrink:0}
+nav a {align-content:center}
+:where(input,select,textarea) {max-width:100%}
+:is(h1,h2,h3,h4,p,a,button,span,label,textarea,input)[style*="Nastaliq"] {line-height:2.15}
+.brand h1 {white-space:nowrap;line-height:2.45}
+:is(h1,h2,h3) .bg-clip-text {padding-block:.38em}
+:where(.grid,.flex)>* {min-width:0}
+div:has(> table) {overflow-x:auto;overscroll-behavior-x:contain}
+table {min-width:42rem}
+.admin-area > div + .pt-24 {padding-top:1rem}
+.admin-area :is(input, textarea):not([type=email]):not([type=password]) {unicode-bidi:plaintext}
+.admin-area [style*="Nastaliq"] {direction:rtl}
+.admin-area button:has(> svg:only-child) {align-content:center}
+body:has(.admin-area .fixed.inset-0) {overflow:hidden}
+.admin-area .fixed.inset-0 {z-index:80}
+.day .placeholder-amber-200\/40::placeholder {color:#665541}
+.day .brand h1 {color:#814100}
+.day .bg-clip-text {background-clip:unset}
+.fixed.inset-0:not(nav) > div:not(.absolute) {max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:767px) {
+  :is(input:not([type=checkbox]):not([type=radio]),textarea,select) {font-size:16px;min-height:46px}
+  .text-5xl,.text-6xl {font-size:clamp(1.7rem,7.7vw,2.35rem)}
+  .text-4xl {font-size:clamp(1.5rem,7vw,2rem)}
+  .p-8,.p-10,.p-12 {padding:1.1rem}
+  .py-24,.py-20 {padding-block:3rem}
+  .py-16 {padding-block:2rem}
+  .hero {padding:6rem 0 2.75rem;min-height:78svh}
+  .hero p {margin-bottom:1.15rem}
+  .hero h1 {margin-bottom:1rem}
+  .hero a {justify-content:center;min-width:13rem;padding:.55rem 1rem}
+  .hero .text-xl {font-size:1.08rem}
+  .hero p[dir=ltr] {display:none}
+  .flex.items-center.justify-between:not(nav *),.flex.items-center.gap-6 {flex-wrap:wrap;row-gap:.75rem}
+  .fixed.inset-0[role=dialog] {padding:10px}
+  .fixed.inset-0[role=dialog] button.absolute {top:10px}
+  .fixed.inset-0[role=dialog] img {margin-top:3rem;max-height:55dvh}
+  .fixed.inset-0[role=dialog] .text-2xl {font-size:1.18rem}
+  .group[role=button] .translate-y-full {transform:none;translate:none}
+  .group[role=button] .opacity-0 {opacity:1}
+  .group[role=button] p {display:none}
+  .group[role=button] h3 {font-size:1rem;line-height:2}
+  .group[role=button] .absolute.bottom-0 {padding:.5rem}
+  .fixed.bottom-4 {bottom:max(.85rem,env(safe-area-inset-bottom))}
+  footer {padding-bottom:4.5rem}
+}
+@media(max-width:365px){.brand h1 {font-size:.86rem} nav.fixed .px-4 {padding-inline:.5rem}}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {transition-duration:0s!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}

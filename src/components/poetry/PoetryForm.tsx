@@ -206,7 +206,7 @@ if (fileInputRef.current) {
     } catch (error) {
       console.error("FULL ERROR:", error);
 
-      alert(JSON.stringify(error, null, 2));
+      alert("Unable to save this poem. Check the fields and try again.");
 
       setSubmitError(
         error instanceof Error

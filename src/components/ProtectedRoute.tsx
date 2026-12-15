@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 
 interface ProtectedRouteProps {
@@ -10,6 +10,7 @@ interface ProtectedRouteProps {
 export default function ProtectedRoute({
   children,
 }: ProtectedRouteProps) {
+  const { pathname } = useLocation();
   const [loading, setLoading] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
 
@@ -48,5 +49,8 @@ export default function ProtectedRoute({
     return <Navigate to="/admin" replace />;
   }
 
-  return <>{children}</>;
+  return <div className="admin-area" dir="ltr">
+    {pathname !== "/admin/dashboard" && <div className="mx-auto max-w-7xl px-5 pt-24"><Link to="/admin/dashboard" className="inline-flex min-h-11 items-center text-amber-400">← Admin Dashboard</Link></div>}
+    {children}
+  </div>;
 }

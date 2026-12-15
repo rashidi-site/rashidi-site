@@ -1,7 +1,8 @@
+import ReadingActions from '../components/ReadingActions';
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Calendar, Clock, User, ArrowLeft, Heart, Share2, MessageCircle } from 'lucide-react';
+import { Calendar, Clock, User, ArrowLeft } from 'lucide-react';
 import { getBlogPostBySlug, getPublishedBlogPosts, type BlogPostItem } from '../services/blogService';
 
 function formatDate(value: string): string {
@@ -26,9 +27,7 @@ export default function BlogPost() {
   const [relatedPosts, setRelatedPosts] = useState<BlogPostItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [comment, setComment] = useState('');
-  const [name, setName] = useState('');
-  const [comments, setComments] = useState<{ id: number; name: string; text: string; date: string }[]>([]);
+
 
   useEffect(() => {
     if (!slug) return;
@@ -82,22 +81,6 @@ export default function BlogPost() {
     };
   }, [slug]);
 
-  const handleSubmitComment = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (comment.trim() && name.trim()) {
-      setComments([
-        ...comments,
-        {
-          id: comments.length + 1,
-          name,
-          text: comment,
-          date: new Date().toISOString().split('T')[0],
-        },
-      ]);
-      setComment('');
-      setName('');
-    }
-  };
 
   if (loading) {
     return (
@@ -136,20 +119,16 @@ export default function BlogPost() {
 
   return (
     <div className="min-h-screen pb-16 pt-24">
-      <div className="relative h-[50vh] overflow-hidden">
+      <div className="relative overflow-hidden">
         {post.cover_image ? (
-          <img src={post.cover_image} alt={post.title} className="h-full w-full object-cover" />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-amber-500/10 to-slate-800/80">
-            <span className="text-amber-400/40">No cover image</span>
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-8">
+          <img src={post.cover_image} alt={post.title} className="h-[clamp(12rem,40vw,26rem)] w-full object-cover" />
+        ) : null}
+
+        <div className="relative bg-slate-900 p-8">
           <div className="mx-auto max-w-4xl">
             <Link
               to="/blog"
-              className="mb-4 inline-flex items-center gap-2 text-amber-400 transition-colors hover:text-amber-300"
+              className="mb-4 ml-4 inline-flex items-center gap-2 text-amber-400 transition-colors hover:text-amber-300"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to Blog
@@ -198,95 +177,12 @@ export default function BlogPost() {
             ))}
           </div>
 
-          <div className="mt-8 flex items-center justify-between border-b border-t border-amber-500/10 py-8">
-            <div className="flex items-center gap-4">
-              <button className="flex items-center gap-2 rounded-xl bg-amber-500/10 px-4 py-2 text-amber-400 transition-colors hover:bg-amber-500/20">
-                <Heart className="h-5 w-5" />
-                Like
-              </button>
-              <button className="flex items-center gap-2 rounded-xl bg-amber-500/10 px-4 py-2 text-amber-400 transition-colors hover:bg-amber-500/20">
-                <Share2 className="h-5 w-5" />
-                Share
-              </button>
-            </div>
-            <span className="flex items-center gap-2 text-sm text-amber-200/60">
-              <MessageCircle className="h-4 w-4" />
-              {comments.length} Comments
-            </span>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-amber-500/20 pt-6">
+            <ReadingActions key={post.id} path={"/blog/" + post.slug} title={post.title}/>
+            <Link className="text-amber-400 underline" to={"/contact?subject="+encodeURIComponent(post.title)}>مصنف کو رائے بھیجیں</Link>
           </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="py-12"
-        >
-          <h2
-            className="mb-8 text-2xl font-bold text-amber-400"
-            style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
-          >
-            تبصرے ({comments.length})
-          </h2>
-
-          <form
-            onSubmit={handleSubmitComment}
-            className="mb-8 rounded-2xl border border-amber-500/10 bg-slate-900/50 p-6 backdrop-blur-xl"
-          >
-            <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="آپ کا نام"
-                className="rounded-xl border border-amber-500/20 bg-slate-800/50 px-4 py-3 text-white placeholder-amber-200/40 outline-none transition-colors focus:border-amber-500"
-                style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
-              />
-            </div>
-            <textarea
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-              placeholder="اپنا تبصرہ لکھیں..."
-              rows={4}
-              className="w-full resize-none rounded-xl border border-amber-500/20 bg-slate-800/50 px-4 py-3 text-white placeholder-amber-200/40 outline-none transition-colors focus:border-amber-500"
-              style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
-            />
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              type="submit"
-              className="mt-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 px-6 py-3 font-semibold text-slate-950"
-              style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
-            >
-              تبصرہ بھیجیں
-            </motion.button>
-          </form>
-
-          <div className="space-y-4">
-            {comments.map((c) => (
-              <div
-                key={c.id}
-                className="rounded-2xl border border-amber-500/10 bg-slate-900/50 p-6 backdrop-blur-xl"
-              >
-                <div className="mb-3 flex items-center justify-between">
-                  <span
-                    className="font-semibold text-amber-400"
-                    style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
-                  >
-                    {c.name}
-                  </span>
-                  <span className="text-sm text-amber-200/40">{c.date}</span>
-                </div>
-                <p
-                  className="text-amber-100/70"
-                  style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
-                >
-                  {c.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </motion.div>
 
         {relatedPosts.length > 0 && (
           <motion.div
@@ -312,11 +208,7 @@ export default function BlogPost() {
                         className="h-32 w-full object-cover transition-transform duration-300 group-hover:scale-105"
                         loading="lazy"
                       />
-                    ) : (
-                      <div className="flex h-32 w-full items-center justify-center bg-gradient-to-br from-amber-500/10 to-slate-800/80">
-                        <span className="text-amber-400/40">No cover image</span>
-                      </div>
-                    )}
+                    ) : null}
                     <div className="p-4">
                       <h3
                         className="line-clamp-2 font-semibold text-amber-400 transition-colors group-hover:text-amber-300"

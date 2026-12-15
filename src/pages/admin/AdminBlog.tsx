@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../lib/supabase';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Plus, Edit, Trash2, Search, Pen, LogOut, X } from 'lucide-react';
 import { deleteBlogPost, getAllBlogPosts, type BlogPostItem } from '../../services/blogService';
@@ -22,7 +22,8 @@ export default function AdminBlog() {
   const [selectedCategory, setSelectedCategory] = useState('');
   const [posts, setPosts] = useState<BlogPostItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const location = useLocation();
+  const [isFormOpen, setIsFormOpen] = useState(location.state?.create === true);
   const [editingPost, setEditingPost] = useState<BlogPostItem | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);

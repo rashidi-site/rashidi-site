@@ -78,6 +78,7 @@ export default function AdminMessages() {
 
   const handleSelectMessage = async (message: MessageItem) => {
     setSelectedMessage(message);
+    if (window.innerWidth < 1024) document.getElementById("message-detail")?.scrollIntoView({block:"start"});
     if (!message.is_read) {
       try {
         await markMessageAsRead(message.id);
@@ -143,7 +144,7 @@ export default function AdminMessages() {
               ) : filteredMessages.length === 0 ? (
                 <div className="p-4 text-sm text-amber-200/70">No messages found.</div>
               ) : filteredMessages.map((msg, index) => (
-                <motion.div key={msg.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: index * 0.05 }} onClick={() => void handleSelectMessage(msg)} className={`cursor-pointer p-4 transition-colors ${selectedMessage?.id === msg.id ? 'bg-amber-500/10' : 'hover:bg-amber-500/5'}`}>
+                <motion.div key={msg.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: index * 0.05 }} role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter") void handleSelectMessage(msg)}} onClick={() => void handleSelectMessage(msg)} className={`cursor-pointer p-4 transition-colors ${selectedMessage?.id === msg.id ? 'bg-amber-500/10' : 'hover:bg-amber-500/5'}`}>
                   <div className="mb-2 flex items-center justify-between">
                     <span className="font-semibold text-amber-400" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>{msg.name}</span>
                     {!msg.is_read && <span className="h-2 w-2 rounded-full bg-green-500" />}
@@ -156,7 +157,7 @@ export default function AdminMessages() {
           </div>
 
           {/* Message Detail */}
-          <div className="lg:col-span-2 rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-amber-500/10 p-6">
+          <div id="message-detail" className="lg:col-span-2 rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-amber-500/10 p-6">
             {selectedMessage ? (
               <motion.div
                 initial={{ opacity: 0 }}
@@ -176,10 +177,10 @@ export default function AdminMessages() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button className="p-2 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-colors">
+                    <a aria-label="Reply by email" href={"mailto:" + encodeURIComponent(selectedMessage.email).replace("%40","@") + "?subject=" + encodeURIComponent("Re: " + selectedMessage.subject.replace(/[\r\n]/g," "))} className="inline-flex items-center justify-center p-2 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-colors">
                       <Reply className="w-5 h-5" />
-                    </button>
-                    <button onClick={() => void handleDelete(selectedMessage.id)} className="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors">
+                    </a>
+                    <button aria-label="Delete message" onClick={() => void handleDelete(selectedMessage.id)} className="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors">
                       <Trash2 className="w-5 h-5" />
                     </button>
                   </div>

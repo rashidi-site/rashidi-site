@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function Terms() {
   return (
-    <div className="min-h-screen pt-24 pb-16">
+    <div dir="ltr" className="min-h-screen pt-24 pb-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -60,7 +60,7 @@ export default function Terms() {
             <section className="p-6 rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-amber-500/10">
               <h2 className="text-2xl font-bold text-amber-400 mb-4">Contact</h2>
               <p className="text-amber-100/70 leading-relaxed">
-                For questions about these Terms & Conditions, please contact us at: info@abdulwahed.com
+                For questions about these Terms & Conditions, please contact us via the <a className="underline" href="/contact">contact form</a>.
               </p>
             </section>
           </div>
