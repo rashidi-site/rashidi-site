@@ -19,18 +19,26 @@ export default function AdminLogin() {
     setError("");
 
     setIsSubmitting(true);
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    if (error) {
-      setError("Unable to sign in. Check your credentials and try again.");
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+      if (error) {
+        setError(error.status === 429 ? "Too many attempts. Please try again later." : error.status && error.status >= 500 ? "Authentication service unavailable. Please try again later." : "Unable to sign in. Check your credentials and try again.");
+        return;
+      }
+      if (data.user?.app_metadata?.role !== "admin") {
+        await supabase.auth.signOut();
+        setError("This account is not authorized to access the admin panel.");
+        return;
+      }
+      navigate("/admin/dashboard", { replace: true });
+    } catch {
+      setError("Unable to connect to the authentication service. Please try again.");
+    } finally {
       setIsSubmitting(false);
-      return;
     }
-
-    navigate("/admin/dashboard");
   };
 
   return (
