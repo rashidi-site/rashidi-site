@@ -113,6 +113,7 @@ export default function Navbar() {
                 <option lang="ur" value="ur">اردو</option>
                 <option lang="en" value="en">English</option>
                 <option lang="bn" value="bn">বাংলা</option>
+                <option lang="rhg" value="rhg">Rohingya</option>
               </select>
               <motion.button
                 whileHover={{ scale: 1.1 }}

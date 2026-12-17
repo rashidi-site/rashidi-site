@@ -119,3 +119,19 @@ html[dir=ltr] .urdu-text {direction:ltr;font-family:system-ui,sans-serif}
 @media(min-width:1024px) and (max-width:1279px) {
   nav a.relative {padding-inline:.45rem}
 }
+
+@font-face {
+  font-family: "Hanifi";
+  src: url("@fontsource/noto-sans-hanifi-rohingya/files/noto-sans-hanifi-rohingya-hanifi-rohingya-400-normal.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+10D00-10D3F;
+}
+html[lang="rhg"] body,
+html[lang="rhg"] :is([style*="Nastaliq"], .urdu-text, button, select, input, textarea) {
+  font-family: "Hanifi", system-ui, sans-serif !important;
+  letter-spacing: normal;
+}
+html[lang="rhg"] nav .language-picker {width:6.5rem;font-size:16px}
+@media(max-width:420px) {
+  html[lang="rhg"] nav .language-picker {width:5.9rem}
+}
