@@ -2,7 +2,8 @@ export function slugify(text: string): string {
   return text
     .trim()
     .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
+    .normalize("NFC")
+    .replace(/[^\p{L}\p{M}\p{N}_\s-]/gu, "")
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-");
 }
