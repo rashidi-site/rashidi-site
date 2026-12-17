@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/useLanguage';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -21,6 +22,7 @@ function estimateReadTime(content: string): string {
 }
 
 export default function Blog() {
+  const { t } = useLanguage();
   const [posts, setPosts] = useState<BlogPostItem[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
@@ -99,10 +101,9 @@ export default function Blog() {
               style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
             >
               <span className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
-                بلاگ
+                {t("بلاگ")}
               </span>
             </h1>
-            <p className="text-xl text-amber-200/60">Blog Articles</p>
           </motion.div>
         </div>
       </div>
@@ -137,7 +138,7 @@ export default function Blog() {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    dir="ltr" placeholder="Search blog posts..."
+                    dir="ltr" placeholder={t("مضامین تلاش کریں...")}
                     className="w-full rounded-xl border border-amber-500/20 bg-slate-900/50 py-3 pl-12 pr-4 text-white placeholder-amber-200/40 outline-none transition-colors focus:border-amber-500"
                   />
                 </div>
@@ -146,7 +147,7 @@ export default function Blog() {
                   onChange={(e) => setSelectedCategory(e.target.value)}
                   className="cursor-pointer appearance-none rounded-xl border border-amber-500/20 bg-slate-900/50 px-4 py-3 text-white outline-none transition-colors focus:border-amber-500 md:w-56"
                 >
-                  <option value="">All Categories</option>
+                  <option value="">{t("تمام زمرے")}</option>
                   {categories.map((cat) => (
                     <option key={cat} value={cat}>
                       {cat}
@@ -214,7 +215,7 @@ export default function Blog() {
 
             {filteredPosts.length === 0 ? (
               <div className="rounded-3xl border border-amber-500/20 bg-slate-900/60 p-12 text-center text-amber-200/70">
-                No blog posts matched your search.
+                {t("کوئی مضمون نہیں ملا۔")}
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -261,7 +262,7 @@ export default function Blog() {
                                 {formatDate(post.created_at)}
                               </span>
                               <span className="flex items-center gap-1 text-sm text-amber-400 transition-all group-hover:gap-2">
-                                Read <ArrowRight className="h-4 w-4" />
+                                {t("پڑھیں")} <ArrowRight className="h-4 w-4" />
                               </span>
                             </div>
                           </div>

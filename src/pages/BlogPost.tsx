@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/useLanguage';
 import ReadingActions from '../components/ReadingActions';
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
@@ -22,6 +23,7 @@ function estimateReadTime(content: string): string {
 }
 
 export default function BlogPost() {
+  const { t } = useLanguage();
   const { slug } = useParams<{ slug: string }>();
   const [post, setPost] = useState<BlogPostItem | null>(null);
   const [relatedPosts, setRelatedPosts] = useState<BlogPostItem[]>([]);
@@ -107,7 +109,7 @@ export default function BlogPost() {
             className="mb-6 inline-flex items-center gap-2 text-amber-400 transition-colors hover:text-amber-300"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to Blog
+            {t("بلاگ پر واپس جائیں")}
           </Link>
           <div className="rounded-3xl border border-amber-500/20 bg-slate-900/60 p-10 text-center text-amber-200">
             {error ?? 'Blog post not found.'}
@@ -131,7 +133,7 @@ export default function BlogPost() {
               className="mb-4 ml-4 inline-flex items-center gap-2 text-amber-400 transition-colors hover:text-amber-300"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back to Blog
+              {t("بلاگ پر واپس جائیں")}
             </Link>
             <span
               className="mb-4 inline-block rounded-full bg-amber-500/20 px-3 py-1 text-sm text-amber-400"
@@ -179,7 +181,7 @@ export default function BlogPost() {
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-amber-500/20 pt-6">
             <ReadingActions key={post.id} path={"/blog/" + post.slug} title={post.title}/>
-            <Link className="text-amber-400 underline" to={"/contact?subject="+encodeURIComponent(post.title)}>مصنف کو رائے بھیجیں</Link>
+            <Link className="text-amber-400 underline" to={"/contact?subject="+encodeURIComponent(post.title)}>{t("مصنف کو رائے بھیجیں")}</Link>
           </div>
         </motion.div>
 
@@ -195,7 +197,7 @@ export default function BlogPost() {
               className="mb-8 text-2xl font-bold text-amber-400"
               style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
             >
-              متعلقہ مضامین
+              {t("متعلقہ مضامین")}
             </h2>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {relatedPosts.map((p) => (

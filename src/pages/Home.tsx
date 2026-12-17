@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/useLanguage';
 import ReadingActions from '../components/ReadingActions';
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
@@ -22,6 +23,7 @@ import type { GalleryItem } from '../types/gallery';
 import type { BlogPostItem } from '../services/blogService';
 
 export default function Home() {
+  const { t } = useLanguage();
   const [currentQuote, setCurrentQuote] = useState(0);
   const [poetry, setPoetry] = useState<Poetry[]>([]);
   const [quotes, setQuotes] = useState<Quote[]>([]);
@@ -78,10 +80,10 @@ export default function Home() {
   const latestBlogs = useMemo(() => blogs.slice(0, 3), [blogs]);
   const counters = useMemo(
     () => [
-      { label: 'Poetry', value: poetry.length, icon: BookOpen },
-      { label: 'Quotes', value: quotes.length, icon: QuoteIcon },
-      { label: 'Gallery', value: gallery.length, icon: ImageIcon },
-      { label: 'Blog Posts', value: blogs.length, icon: FileText },
+      { label: 'شاعری', value: poetry.length, icon: BookOpen },
+      { label: 'اقتباسات', value: quotes.length, icon: QuoteIcon },
+      { label: 'گیلری', value: gallery.length, icon: ImageIcon },
+      { label: 'بلاگ', value: blogs.length, icon: FileText },
     ],
     [blogs.length, gallery.length, poetry.length, quotes.length],
   );
@@ -136,28 +138,26 @@ export default function Home() {
 
             <h1 className="mb-6 text-[clamp(1.8rem,8vw,3rem)] font-bold leading-[2.2] md:text-7xl lg:text-8xl" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
               <span className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
-                خوش آمدید
+                {t("خوش آمدید")}
               </span>
             </h1>
 
             <p className="mx-auto mb-8 max-w-2xl text-xl text-amber-200/80 md:text-2xl" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-              آئیے، اردو شاعری اور اسلامی اقتباسات کی اس محفل میں کچھ دیر ٹھہریے
+              {t("آئیے، اردو شاعری اور اسلامی اقتباسات کی اس محفل میں کچھ دیر ٹھہریے")}
             </p>
 
-            <p dir="ltr" className="mx-auto mb-8 max-w-xl text-base text-amber-100/60">
-              Discover the beauty of Urdu poetry and Islamic wisdom. A collection of heartfelt verses and inspiring quotes that touch the soul.
-            </p>
+
 
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Link to="/poetry" className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 px-8 py-4 text-lg font-bold text-slate-950 shadow-2xl shadow-amber-500/40 transition-shadow hover:shadow-amber-500/60" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-                  شاعری پڑھیں
+                  {t("شاعری پڑھیں")}
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               </motion.div>
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Link to="/quotes" className="flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-8 py-4 text-lg font-semibold text-amber-400 transition-colors hover:bg-amber-500/20" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-                  اقتباسات دیکھیں
+                  {t("اقتباسات دیکھیں")}
                 </Link>
               </motion.div>
             </div>
@@ -171,9 +171,9 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {[
-              { icon: BookOpen, title: 'شاعری', titleEn: 'Poetry', desc: 'روحانی شاعری کا حسین ذخیرہ', gradient: 'from-amber-500 to-yellow-500' },
-              { icon: QuoteIcon, title: 'اقتباسات', titleEn: 'Quotes', desc: 'اسلامی اقتباسات اور احادیث', gradient: 'from-yellow-500 to-orange-500' },
-              { icon: ImageIcon, title: 'گیلری', titleEn: 'Gallery', desc: 'تصویری مجموعہ دیکھیں', gradient: 'from-orange-500 to-red-500' },
+              { icon: BookOpen, title: 'شاعری', desc: t("روحانی شاعری کا حسین ذخیرہ"), gradient: 'from-amber-500 to-yellow-500' },
+              { icon: QuoteIcon, title: 'اقتباسات', desc: t("اسلامی اقتباسات اور احادیث"), gradient: 'from-yellow-500 to-orange-500' },
+              { icon: ImageIcon, title: 'گیلری', desc: t("تصویری مجموعہ دیکھیں"), gradient: 'from-orange-500 to-red-500' },
             ].map((feature, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} whileHover={{ y: -5 }} className="group relative">
                 <div className="relative rounded-2xl border border-amber-500/10 bg-slate-900/50 p-8 backdrop-blur-xl transition-all hover:border-amber-500/30">
@@ -181,9 +181,8 @@ export default function Home() {
                     <feature.icon className="h-7 w-7 text-slate-950" />
                   </div>
                   <h3 className="mb-2 text-2xl font-bold text-amber-400" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-                    <Link className="after:absolute after:inset-0" to={["/poetry","/quotes","/gallery"][i]}>{feature.title}</Link>
+                    <Link className="after:absolute after:inset-0" to={["/poetry","/quotes","/gallery"][i]}>{t(feature.title)}</Link>
                   </h3>
-                  <p className="mb-2 text-sm text-amber-200/60">{feature.titleEn}</p>
                   <p className="text-amber-100/60" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
                     {feature.desc}
                   </p>
@@ -197,7 +196,7 @@ export default function Home() {
               <Link to={["/poetry","/quotes","/gallery","/blog"][index]} key={counter.label} className="rounded-2xl border border-amber-500/10 bg-slate-900/50 p-4 text-center backdrop-blur-xl" style={{ animationDelay: `${index * 80}ms` }}>
                 <counter.icon className="mx-auto mb-3 h-6 w-6 text-amber-400" />
                 <p className="text-2xl font-bold text-amber-400">{counter.value}</p>
-                <p className="text-sm text-amber-200/60">{counter.label}</p>
+                <p className="text-sm text-amber-200/60">{t(counter.label)}</p>
               </Link>
             ))}
           </div>
@@ -224,15 +223,15 @@ export default function Home() {
           </div>
 
           {quoteSlides.length > 1 && <div className="mt-8 flex items-center justify-center gap-4">
-            <button aria-label="پچھلا اقتباس" onClick={() => setCurrentQuote((prev) => (prev - 1 + quoteSlides.length) % quoteSlides.length)} className="rounded-full border border-amber-500/20 bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20">
+            <button aria-label={t("پچھلا اقتباس")} onClick={() => setCurrentQuote((prev) => (prev - 1 + quoteSlides.length) % quoteSlides.length)} className="rounded-full border border-amber-500/20 bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20">
               <ChevronLeft className="h-5 w-5" />
             </button>
             <div className="flex gap-2">
               {quoteSlides.map((_, i) => (
-                <button aria-label={"اقتباس "+(i+1)} key={i} onClick={() => setCurrentQuote(i)} className={`h-2 rounded-full transition-all ${currentQuote === i ? 'w-8 bg-amber-500' : 'w-2 bg-amber-500/30'}`} />
+                <button aria-label={t("اقتباس")+" "+(i+1)} key={i} onClick={() => setCurrentQuote(i)} className={`h-2 rounded-full transition-all ${currentQuote === i ? 'w-8 bg-amber-500' : 'w-2 bg-amber-500/30'}`} />
               ))}
             </div>
-            <button aria-label="اگلا اقتباس" onClick={() => setCurrentQuote((prev) => (prev + 1) % quoteSlides.length)} className="rounded-full border border-amber-500/20 bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20">
+            <button aria-label={t("اگلا اقتباس")} onClick={() => setCurrentQuote((prev) => (prev + 1) % quoteSlides.length)} className="rounded-full border border-amber-500/20 bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20">
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>}
@@ -243,9 +242,8 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-16 text-center">
             <h2 className="mb-4 text-4xl font-bold md:text-5xl" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-              <span className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">منتخب شاعری</span>
+              <span className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">{t("منتخب شاعری")}</span>
             </h2>
-            <p className="text-lg text-amber-200/60">Featured Poetry Collection</p>
           </motion.div>
 
           {loading ? (
@@ -257,7 +255,7 @@ export default function Home() {
           ) : error ? (
             <div className="rounded-3xl border border-amber-500/20 bg-slate-900/60 p-10 text-center text-amber-200">{error}</div>
           ) : featuredPoems.length === 0 ? (
-            <div className="rounded-3xl border border-amber-500/20 bg-slate-900/60 p-10 text-center text-amber-200">No featured poetry is available right now.</div>
+            <div className="rounded-3xl border border-amber-500/20 bg-slate-900/60 p-10 text-center text-amber-200">{t("فی الحال کوئی منتخب شاعری موجود نہیں۔")}</div>
           ) : (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {featuredPoems.map((poem, i) => (
@@ -279,7 +277,7 @@ export default function Home() {
                     {poem.english_translation ? <p className="text-sm leading-relaxed text-amber-100/50">{poem.english_translation}</p> : null}
                     <div className="mt-6 flex items-center justify-between border-t border-amber-500/10 pt-6">
                       <Link to={"/poetry/"+poem.slug} className="flex items-center gap-2 text-sm text-amber-400 hover:text-amber-300">
-                        مکمل پڑھیں <ArrowRight className="h-4 w-4" />
+                        {t("مکمل پڑھیں")} <ArrowRight className="h-4 w-4" />
                       </Link>
                       <ReadingActions compact path={"/poetry/"+poem.slug} title={poem.title}/>
                     </div>
@@ -291,7 +289,7 @@ export default function Home() {
 
           <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="mt-12 text-center">
             <Link to="/poetry" className="inline-flex items-center gap-2 rounded-xl border border-amber-500/20 bg-amber-500/10 px-8 py-4 font-semibold text-amber-400 transition-colors hover:bg-amber-500/20" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-              مزید شاعری دیکھیں
+              {t("مزید شاعری دیکھیں")}
               <ArrowRight className="h-5 w-5" />
             </Link>
           </motion.div>
@@ -304,10 +302,10 @@ export default function Home() {
             <div className="rounded-[2rem] border border-amber-500/10 bg-slate-900/50 p-8 backdrop-blur-xl">
               <div className="mb-8 flex items-center gap-3">
                 <div className="rounded-xl bg-amber-500/10 p-3 text-amber-400"><ImageIcon className="h-5 w-5" /></div>
-                <h3 className="text-2xl font-bold text-amber-400" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>Featured Gallery</h3>
+                <h3 className="text-2xl font-bold text-amber-400" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>{t("منتخب تصاویر")}</h3>
               </div>
               {featuredGallery.length === 0 ? (
-                <p className="text-amber-200/60">No gallery images are available right now.</p>
+                <p className="text-amber-200/60">{t("فی الحال کوئی تصویر موجود نہیں۔")}</p>
               ) : (
                 <div className="grid grid-cols-2 gap-4">
                   {featuredGallery.map((image) => (
@@ -322,10 +320,10 @@ export default function Home() {
             <div className="rounded-[2rem] border border-amber-500/10 bg-slate-900/50 p-8 backdrop-blur-xl">
               <div className="mb-8 flex items-center gap-3">
                 <div className="rounded-xl bg-amber-500/10 p-3 text-amber-400"><MessageSquareText className="h-5 w-5" /></div>
-                <h3 className="text-2xl font-bold text-amber-400" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>Latest Blogs</h3>
+                <h3 className="text-2xl font-bold text-amber-400" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>{t("تازہ مضامین")}</h3>
               </div>
               {latestBlogs.length === 0 ? (
-                <p className="text-amber-200/60">No blog posts are available at the moment.</p>
+                <p className="text-amber-200/60">{t("فی الحال کوئی مضمون موجود نہیں۔")}</p>
               ) : (
                 <div className="space-y-4">
                   {latestBlogs.map((post) => (
@@ -344,7 +342,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-5 py-14 text-center"><Link className="inline-flex rounded-xl border border-amber-400/40 px-6 py-3 text-amber-300" to="/contact">مصنف کو پیغام بھیجیں</Link></section>
+      <section className="px-5 py-14 text-center"><Link className="inline-flex rounded-xl border border-amber-400/40 px-6 py-3 text-amber-300" to="/contact">{t("مصنف کو پیغام بھیجیں")}</Link></section>
     </div>
   );
 }

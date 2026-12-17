@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/useLanguage';
 import { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -5,6 +6,7 @@ import { getPublishedGallery } from '../services/galleryService';
 import type { GalleryItem } from '../types/gallery';
 
 export default function Gallery() {
+  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState('');
   const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -88,10 +90,9 @@ export default function Gallery() {
               style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
             >
               <span className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
-                گیلری
+                {t("گیلری")}
               </span>
             </h1>
-            <p className="text-xl text-amber-200/60">Photo Gallery</p>
           </motion.div>
         </div>
       </div>
@@ -119,7 +120,7 @@ export default function Gallery() {
               }`}
               style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
             >
-              تمام
+              {t("تمام")}
             </button>
             {categories.map((cat) => (
               <button
@@ -155,7 +156,7 @@ export default function Gallery() {
           </div>
         ) : filteredImages.length === 0 ? (
           <div className="rounded-3xl border border-amber-500/20 bg-slate-900/60 p-12 text-center text-amber-200/70">
-            No gallery images are available right now.
+            {t("فی الحال کوئی تصویر موجود نہیں۔")}
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -210,14 +211,14 @@ export default function Gallery() {
             role="dialog" aria-modal="true" aria-label={selectedImage.title} className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/95 backdrop-blur-xl"
             onClick={() => setSelectedImage(null)}
           >
-            <button autoFocus aria-label="بند کریں"
+            <button autoFocus aria-label={t("بند کریں")}
               onClick={() => setSelectedImage(null)}
               className="absolute right-6 top-6 z-10 rounded-full bg-amber-500/10 p-3 text-amber-400 transition-colors hover:bg-amber-500/20"
             >
               <X className="h-6 w-6" />
             </button>
 
-            <button hidden={filteredImages.length < 2} aria-label="پچھلی تصویر"
+            <button hidden={filteredImages.length < 2} aria-label={t("پچھلی تصویر")}
               onClick={(e) => {
                 e.stopPropagation();
                 navigateImage('prev');
@@ -227,7 +228,7 @@ export default function Gallery() {
               <ChevronLeft className="h-6 w-6" />
             </button>
 
-            <button hidden={filteredImages.length < 2} aria-label="اگلی تصویر"
+            <button hidden={filteredImages.length < 2} aria-label={t("اگلی تصویر")}
               onClick={(e) => {
                 e.stopPropagation();
                 navigateImage('next');

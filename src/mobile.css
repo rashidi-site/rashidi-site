@@ -106,3 +106,16 @@ body:has(.admin-area .fixed.inset-0) {overflow:hidden}
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {transition-duration:0s!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+nav .language-picker {width:5.8rem;min-height:44px;padding-inline:.3rem;font:inherit}
+html[dir=ltr] :is(nav,footer,.hero,main) [style*="Nastaliq"] {font-family:system-ui,sans-serif!important;line-height:1.6}
+html[dir=ltr] .urdu-text {direction:ltr;font-family:system-ui,sans-serif}
+@media(max-width:420px) {
+  nav .language-picker {width:4.9rem;padding-inline:0}
+  nav .brand {font-size:.85rem}
+  nav .brand h1 {font-size:.85rem}
+  nav a:has(.brand) > div:first-child {display:none}
+}
+@media(min-width:1024px) and (max-width:1279px) {
+  nav a.relative {padding-inline:.45rem}
+}

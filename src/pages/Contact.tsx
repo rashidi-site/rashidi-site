@@ -1,9 +1,11 @@
+import { useLanguage } from '../context/useLanguage';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send } from 'lucide-react';
 import { createMessage } from '../services/messageService';
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -52,10 +54,9 @@ export default function Contact() {
           >
             <h1 className="text-5xl md:text-6xl font-bold mb-4" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
               <span className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
-                رابطہ کریں
+                {t("رابطہ کریں")}
               </span>
             </h1>
-            <p className="text-xl text-amber-200/60">Get in Touch</p>
           </motion.div>
         </div>
       </div>
@@ -70,13 +71,13 @@ export default function Contact() {
           >
             <div className="p-4 sm:p-8 rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-amber-500/10">
               <h2 className="text-2xl font-bold text-amber-400 mb-6" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-                پیغام بھیجیں
+                {t("پیغام بھیجیں")}
               </h2>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-amber-200/80 text-sm mb-2" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-                      آپ کا نام
+                      {t("آپ کا نام")}
                     </label>
                     <input
                       type="text"
@@ -84,13 +85,13 @@ export default function Contact() {
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       required
                       className="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-amber-500/20 text-white placeholder-amber-200/40 focus:outline-none focus:border-amber-500 transition-colors"
-                      placeholder="نام"
+                      placeholder={t("نام")}
                       style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
                     />
                   </div>
                   <div>
                     <label htmlFor="email" className="block text-amber-200/80 text-sm mb-2" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-                      ای میل
+                      {t("ای میل")}
                     </label>
                     <input
                       type="email"
@@ -98,13 +99,13 @@ export default function Contact() {
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       required
                       className="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-amber-500/20 text-white placeholder-amber-200/40 focus:outline-none focus:border-amber-500 transition-colors"
-                      placeholder="Email"
+                      placeholder={t("ای میل")}
                     />
                   </div>
                 </div>
                 <div>
                   <label htmlFor="subject" className="block text-amber-200/80 text-sm mb-2" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-                    موضوع
+                    {t("موضوع")}
                   </label>
                   <input
                     type="text"
@@ -112,13 +113,13 @@ export default function Contact() {
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     required
                     className="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-amber-500/20 text-white placeholder-amber-200/40 focus:outline-none focus:border-amber-500 transition-colors"
-                    placeholder="موضوع"
+                    placeholder={t("موضوع")}
                     style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
                   />
                 </div>
                 <div>
                   <label htmlFor="message" className="block text-amber-200/80 text-sm mb-2" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-                    پیغام
+                    {t("پیغام")}
                   </label>
                   <textarea
                     id="message" dir="auto" maxLength={10000} value={formData.message}
@@ -126,7 +127,7 @@ export default function Contact() {
                     required
                     rows={5}
                     className="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-amber-500/20 text-white placeholder-amber-200/40 focus:outline-none focus:border-amber-500 transition-colors resize-none"
-                    placeholder="اپنا پیغام لکھیں..."
+                    placeholder={t("اپنا پیغام لکھیں...")}
                     style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
                   />
                 </div>
@@ -138,11 +139,11 @@ export default function Contact() {
                   className="w-full px-6 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-bold flex items-center justify-center gap-2 shadow-lg shadow-amber-500/30"
                   style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
                 >
-                  {isSubmitting ? 'بھیجا جا رہا ہے…' : 'پیغام بھیجیں'}
+                  {isSubmitting ? t("بھیجا جا رہا ہے…") : t("پیغام بھیجیں")}
                   <Send className="w-5 h-5" />
                 </motion.button>
-                {status === 'success' && <p role="status" className="text-sm text-emerald-400">آپ کا پیغام بھیج دیا گیا ہے۔</p>}
-                {status === 'error' && <p role="alert" className="text-sm text-red-400">پیغام نہیں بھیجا جا سکا۔ معلومات اور انٹرنیٹ کنکشن چیک کریں۔</p>}
+                {status === 'success' && <p role="status" className="text-sm text-emerald-400">{t("آپ کا پیغام بھیج دیا گیا ہے۔")}</p>}
+                {status === 'error' && <p role="alert" className="text-sm text-red-400">{t("پیغام نہیں بھیجا جا سکا۔ معلومات اور انٹرنیٹ کنکشن چیک کریں۔")}</p>}
               </form>
             </div>
           </motion.div>

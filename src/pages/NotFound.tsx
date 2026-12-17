@@ -1,8 +1,10 @@
+import { useLanguage } from '../context/useLanguage';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Home, ArrowLeft } from 'lucide-react';
 
 export default function NotFound() {
+  const { t } = useLanguage();
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="text-center">
@@ -18,7 +20,7 @@ export default function NotFound() {
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
                 <h2 className="text-4xl md:text-5xl font-bold text-amber-400 mb-4" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-                  صفحہ نہیں ملا
+                  {t("صفحہ نہیں ملا")}
                 </h2>
                 <p className="text-amber-200/60 text-lg mb-8">
                   Oops! The page you're looking for doesn't exist.
@@ -38,14 +40,14 @@ export default function NotFound() {
               className="px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-bold flex items-center gap-2 shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transition-shadow"
             >
               <Home className="w-5 h-5" />
-              Go Home
+              {t("ہوم پر جائیں")}
             </Link>
             <button
               onClick={() => window.history.back()}
               className="px-8 py-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 font-semibold flex items-center gap-2 hover:bg-amber-500/20 transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
-              Go Back
+              {t("واپس جائیں")}
             </button>
           </motion.div>
         </motion.div>

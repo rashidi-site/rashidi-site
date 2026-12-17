@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/useLanguage';
 import ReadingActions from '../components/ReadingActions';
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
@@ -6,6 +7,7 @@ import { getPublishedQuotes } from '../services/quoteService';
 import type { Quote } from '../types/quotes';
 
 export default function IslamicQuotes() {
+  const { t } = useLanguage();
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
@@ -97,9 +99,8 @@ export default function IslamicQuotes() {
         <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
             <h1 className="mb-4 text-5xl font-bold md:text-6xl" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-              <span className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">اسلامی اقتباسات</span>
+              <span className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">{t("اسلامی اقتباسات")}</span>
             </h1>
-            <p className="text-xl text-amber-200/60">Islamic Quotes Collection</p>
           </motion.div>
         </div>
       </div>
@@ -107,7 +108,7 @@ export default function IslamicQuotes() {
       <div className="mx-auto mb-8 max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex flex-wrap justify-center gap-3">
           <button onClick={() => setSelectedCategory('')} className={`rounded-xl px-4 py-2 text-sm font-medium transition-all ${!selectedCategory ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950' : 'border border-amber-500/20 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20'}`} style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-            تمام
+            {t("تمام")}
           </button>
           {categories.map((cat) => (
             <button key={cat} onClick={() => setSelectedCategory(cat)} className={`rounded-xl px-4 py-2 text-sm font-medium transition-all ${selectedCategory === cat ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950' : 'border border-amber-500/20 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20'}`} style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
@@ -120,7 +121,7 @@ export default function IslamicQuotes() {
       <div className="mx-auto mb-12 max-w-2xl px-4 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="relative">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-amber-400/60" />
-          <input type="text" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="اقتباس تلاش کریں..." className="w-full rounded-xl border border-amber-500/20 bg-slate-900/50 py-4 pl-12 pr-4 text-white placeholder-amber-200/40 transition-colors outline-none focus:border-amber-500" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }} />
+          <input type="text" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder={t("اقتباس تلاش کریں...")} className="w-full rounded-xl border border-amber-500/20 bg-slate-900/50 py-4 pl-12 pr-4 text-white placeholder-amber-200/40 transition-colors outline-none focus:border-amber-500" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }} />
         </motion.div>
       </div>
 
@@ -134,7 +135,7 @@ export default function IslamicQuotes() {
         ) : error ? (
           <div className="rounded-3xl border border-amber-500/20 bg-slate-900/60 p-10 text-center text-amber-200">{error}</div>
         ) : filteredQuotes.length === 0 ? (
-          <div className="rounded-3xl border border-amber-500/20 bg-slate-900/60 p-12 text-center text-amber-200/70">No quotes matched your search.</div>
+          <div className="rounded-3xl border border-amber-500/20 bg-slate-900/60 p-12 text-center text-amber-200/70">{t("کوئی اقتباس نہیں ملا۔")}</div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredQuotes.map((quote, i) => (
@@ -154,7 +155,7 @@ export default function IslamicQuotes() {
                     <span className="text-sm font-semibold text-amber-500" style={{ fontFamily: 'Amiri, serif' }}>
                       {quote.source}
                     </span>
-                    <button aria-label="اقتباس کھولیں" onClick={event => {event.stopPropagation(); setSelectedQuote(quote)}} className="rounded-lg bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20">
+                    <button aria-label={t("اقتباس کھولیں")} onClick={event => {event.stopPropagation(); setSelectedQuote(quote)}} className="rounded-lg bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20">
                       <Share2 className="h-4 w-4" />
                     </button>
                   </div>
@@ -166,9 +167,9 @@ export default function IslamicQuotes() {
       </div>
 
       {selectedQuote && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label="اقتباس" className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-xl" onClick={() => setSelectedQuote(null)}>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label={t("اقتباس")} className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-xl" onClick={() => setSelectedQuote(null)}>
           <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} onClick={(event) => event.stopPropagation()} className="relative max-h-[90dvh] overflow-y-auto w-full max-w-2xl rounded-2xl border border-amber-500/20 bg-gradient-to-b from-slate-900 to-slate-950 p-8 shadow-2xl">
-            <button autoFocus aria-label="بند کریں" onClick={() => setSelectedQuote(null)} className="absolute right-4 top-4 rounded-full bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20">
+            <button autoFocus aria-label={t("بند کریں")} onClick={() => setSelectedQuote(null)} className="absolute right-4 top-4 rounded-full bg-amber-500/10 p-2 text-amber-400 transition-colors hover:bg-amber-500/20">
               <X className="h-5 w-5" />
             </button>
 

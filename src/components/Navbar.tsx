@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/useLanguage';
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -5,17 +6,18 @@ import { Menu, X, Moon, Sun, Pen } from 'lucide-react';
 import { useTheme } from '../context/useTheme';
 
 const navLinks = [
-  { path: '/', label: 'ہوم', labelEn: 'Home' },
-  { path: '/poetry', label: 'شاعری', labelEn: 'Poetry' },
-  { path: '/quotes', label: 'اقتباسات', labelEn: 'Quotes' },
-  { path: '/about', label: 'مصنف', labelEn: 'About' },
-  { path: '/gallery', label: 'گیلری', labelEn: 'Gallery' },
-  { path: '/blog', label: 'بلاگ', labelEn: 'Blog' },
-  { path: '/saved', label: 'محفوظ', labelEn: 'Saved' },
-  { path: '/contact', label: 'رابطہ', labelEn: 'Contact' },
+  { path: '/', label: 'ہوم' },
+  { path: '/poetry', label: 'شاعری' },
+  { path: '/quotes', label: 'اقتباسات' },
+  { path: '/about', label: 'مصنف' },
+  { path: '/gallery', label: 'گیلری' },
+  { path: '/blog', label: 'بلاگ' },
+  { path: '/saved', label: 'محفوظ' },
+  { path: '/contact', label: 'رابطہ' },
 ];
 
 export default function Navbar() {
+  const { t, language, chooseLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const { isDark, toggleTheme } = useTheme();
@@ -70,9 +72,9 @@ export default function Navbar() {
                   className="text-base sm:text-xl font-bold bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 bg-clip-text text-transparent"
                   style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
                 >
-                  صدائے دل
+                  {t("صدائے دل")}
                 </h1>
-                <p className="hidden xl:block text-xs text-amber-200/60 tracking-wider">URDU POETRY & ISLAMIC QUOTES</p>
+                <p className="hidden xl:block text-xs text-amber-200/60 tracking-wider">{t("شاعری")} · {t("اسلامی اقتباسات")}</p>
               </div>
             </Link>
 
@@ -89,7 +91,7 @@ export default function Navbar() {
                   }`}
                   style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
                 >
-                  {link.label}
+                  {t(link.label)}
                   {location.pathname === link.path && (
                     <motion.div
                       layoutId="activeNav"
@@ -101,11 +103,21 @@ export default function Navbar() {
             </div>
 
             {/* Actions */}
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 shrink-0">
+              <select
+                aria-label={t("زبان")}
+                value={language}
+                onChange={event => chooseLanguage(event.target.value)}
+                className="language-picker rounded-xl border border-amber-500/40 bg-slate-900 text-amber-200"
+              >
+                <option lang="ur" value="ur">اردو</option>
+                <option lang="en" value="en">English</option>
+                <option lang="bn" value="bn">বাংলা</option>
+              </select>
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
-                aria-label={isDark ? "روشن تھیم" : "گہری تھیم"} onClick={toggleTheme}
+                aria-label={isDark ? t("روشن تھیم") : t("گہری تھیم")} onClick={toggleTheme}
                 className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 hover:bg-amber-500/20 transition-colors"
               >
                 {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
@@ -114,7 +126,7 @@ export default function Navbar() {
 
 
               <button
-                aria-label={isOpen ? "مینو بند کریں" : "مینو کھولیں"} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}
+                aria-label={isOpen ? t("مینو بند کریں") : t("مینو کھولیں")} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}
                 className="lg:hidden p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400"
               >
                 {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -159,7 +171,7 @@ export default function Navbar() {
                       }`}
                       style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
                     >
-                      {link.label}
+                      {t(link.label)}
                     </Link>
                   </motion.div>
                 ))}

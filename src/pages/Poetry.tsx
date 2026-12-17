@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/useLanguage';
 import ReadingActions from '../components/ReadingActions';
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
@@ -33,6 +34,7 @@ function LoadingCard() {
 }
 
 export default function Poetry() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const { slug } = useParams<{ slug?: string }>();
 
@@ -160,7 +162,7 @@ export default function Poetry() {
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-slate-900/60 px-4 py-2 text-sm font-medium text-amber-200 transition-colors hover:border-amber-500/40 hover:bg-slate-800/80"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to poetry
+            {t("شاعری پر واپس جائیں")}
           </button>
 
           {detailLoading && (
@@ -192,7 +194,7 @@ export default function Poetry() {
                   {selectedPoem.featured && (
                     <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/15 px-3 py-1 text-sm font-medium text-amber-300">
                       <Sparkles className="h-4 w-4" />
-                      Featured
+                      {t("منتخب")}
                     </span>
                   )}
                 </div>
@@ -237,7 +239,7 @@ export default function Poetry() {
                   {selectedPoem.english_translation && (
                     <div className="rounded-3xl border border-amber-500/10 bg-slate-950/50 p-6">
                       <h2 className="text-sm font-semibold uppercase tracking-[0.3em] text-amber-400/80">
-                        English Translation
+                        {t("انگریزی ترجمہ")}
                       </h2>
                       <p dir="ltr" className="mt-3 leading-8 text-amber-100/80">
                         {selectedPoem.english_translation}
@@ -264,10 +266,9 @@ export default function Poetry() {
               style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
             >
               <span className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
-                شاعری کا مجموعہ
+                {t("شاعری کا مجموعہ")}
               </span>
             </h1>
-            <p className="text-xl text-amber-200/60">Poetry Collection</p>
           </motion.div>
         </div>
       </div>
@@ -285,7 +286,7 @@ export default function Poetry() {
               type="text"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search poetry..."
+              placeholder={t("شاعری تلاش کریں...")}
               className="w-full rounded-2xl border border-amber-500/20 bg-slate-900/50 py-4 pl-12 pr-4 text-white placeholder-amber-200/40 transition-colors outline-none focus:border-amber-500"
             />
           </div>
@@ -297,7 +298,7 @@ export default function Poetry() {
               onChange={(event) => setSelectedCategory(event.target.value)}
               className="w-full cursor-pointer appearance-none rounded-2xl border border-amber-500/20 bg-slate-900/50 py-4 pl-12 pr-10 text-white transition-colors outline-none focus:border-amber-500"
             >
-              <option value="">All categories</option>
+              <option value="">{t("تمام زمرے")}</option>
               {categories.map((category) => (
                 <option key={category} value={category}>
                   {category}
@@ -312,7 +313,7 @@ export default function Poetry() {
               onClick={clearFilters}
               className="rounded-2xl border border-amber-500/20 bg-slate-900/50 px-4 py-4 text-sm font-medium text-amber-200 transition-colors hover:border-amber-500/40 hover:bg-slate-800/80"
             >
-              Clear
+              {t("صاف کریں")}
             </button>
           )}
         </motion.div>
@@ -334,9 +335,9 @@ export default function Poetry() {
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-amber-500/20 bg-amber-500/10 text-amber-400">
               <Sparkles className="h-8 w-8" />
             </div>
-            <h2 className="mt-6 text-2xl font-semibold text-amber-400">No poetry found</h2>
+            <h2 className="mt-6 text-2xl font-semibold text-amber-400">{t("کوئی کلام نہیں ملا")}</h2>
             <p className="mt-3 text-amber-200/70">
-              Try a different search term or reset the filters to explore the collection.
+              {t("دوسرے الفاظ سے تلاش کریں یا فلٹر ہٹائیں۔")}
             </p>
           </div>
         ) : (
@@ -370,7 +371,7 @@ export default function Poetry() {
                     {poem.featured ? (
                       <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">
                         <Sparkles className="h-3.5 w-3.5" />
-                        Featured
+                        {t("منتخب")}
                       </span>
                     ) : (
                       null
@@ -406,7 +407,7 @@ export default function Poetry() {
                     onClick={() => handleReadMore(poem)}
                     className="mt-6 inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/10 px-4 py-2 text-sm font-medium text-amber-300 transition-colors hover:border-amber-500/40 hover:bg-amber-500/20"
                   >
-                    مکمل پڑھیں
+                    {t("مکمل پڑھیں")}
                     <ArrowLeft className="h-4 w-4 rotate-180" />
                   </button>
                 </div>
