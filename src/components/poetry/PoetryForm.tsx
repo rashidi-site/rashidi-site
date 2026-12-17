@@ -1,3 +1,4 @@
+import { useLanguage } from '../../context/useLanguage';
 import { ChangeEvent, FormEvent, useRef, useState } from "react";
 import {
   createPoetry,
@@ -46,6 +47,7 @@ export default function PoetryForm({
   onSuccess,
   onCancel,
 }: PoetryFormProps) {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState<PoetryFormData>(() =>
     getInitialFormData(poetry),
   );
@@ -237,7 +239,7 @@ if (fileInputRef.current) {
         htmlFor="poetry-title"
         className="mb-2 block text-sm font-medium text-gray-700"
       >
-        Title <span className="text-red-600">*</span>
+        {t("Title")} <span className="text-red-600">*</span>
       </label>
       <input
         id="poetry-title"
@@ -261,7 +263,7 @@ if (fileInputRef.current) {
         htmlFor="poetry-slug"
         className="mb-2 block text-sm font-medium text-gray-700"
       >
-        Slug
+        {t("Slug")}
       </label>
       <input
         id="poetry-slug"
@@ -278,7 +280,7 @@ if (fileInputRef.current) {
         htmlFor="poetry-author"
         className="mb-2 block text-sm font-medium text-gray-700"
       >
-        Author <span className="text-red-600">*</span>
+        {t("Author")} <span className="text-red-600">*</span>
       </label>
       <input
         id="poetry-author"
@@ -302,7 +304,7 @@ if (fileInputRef.current) {
         htmlFor="poetry-category"
         className="mb-2 block text-sm font-medium text-gray-700"
       >
-        Category <span className="text-red-600">*</span>
+        {t("Category")} <span className="text-red-600">*</span>
       </label>
       <select
         id="poetry-category"
@@ -315,7 +317,7 @@ if (fileInputRef.current) {
         disabled={isSubmitting}
         className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:bg-gray-100"
       >
-        <option value="">Select a category</option>
+        <option value="">{t("Select a category")}</option>
         {categories.map((category) => (
           <option key={category} value={category}>
             {category}
@@ -334,7 +336,7 @@ if (fileInputRef.current) {
         htmlFor="poetry-status"
         className="mb-2 block text-sm font-medium text-gray-700"
       >
-        Status
+        {t("Status")}
       </label>
       <select
         id="poetry-status"
@@ -348,8 +350,8 @@ if (fileInputRef.current) {
         disabled={isSubmitting}
         className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:bg-gray-100"
       >
-        <option value="draft">Draft</option>
-        <option value="published">Published</option>
+        <option value="draft">{t("Draft")}</option>
+        <option value="published">{t("Published")}</option>
       </select>
     </div>
   </div>
@@ -359,7 +361,7 @@ if (fileInputRef.current) {
       htmlFor="poetry-content"
       className="mb-2 block text-sm font-medium text-gray-700"
     >
-      Content <span className="text-red-600">*</span>
+      {t("Content")} <span className="text-red-600">*</span>
     </label>
     <textarea
       id="poetry-content"
@@ -383,7 +385,7 @@ if (fileInputRef.current) {
       htmlFor="poetry-translation"
       className="mb-2 block text-sm font-medium text-gray-700"
     >
-      English Translation
+      {t("انگریزی ترجمہ")}
     </label>
     <textarea
       id="poetry-translation"
@@ -402,7 +404,7 @@ if (fileInputRef.current) {
       htmlFor="poetry-cover-image"
       className="block text-sm font-medium text-gray-700"
     >
-      Cover Image
+      {t("Cover Image")}
     </label>
     <input
       ref={fileInputRef}
@@ -427,7 +429,7 @@ if (fileInputRef.current) {
           disabled={isSubmitting}
           className="absolute right-3 top-3 rounded-md bg-white px-3 py-1.5 text-sm font-medium text-red-600 shadow-sm transition hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Remove image
+          {t("ہٹائیں")}
         </button>
       </div>
     )}
@@ -451,7 +453,7 @@ if (fileInputRef.current) {
       htmlFor="poetry-featured"
       className="text-sm font-medium text-gray-700"
     >
-      Feature this poetry
+      {t("منتخب")}
     </label>
   </div>
 
@@ -462,7 +464,7 @@ if (fileInputRef.current) {
       disabled={isSubmitting}
       className="w-full rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
     >
-      Cancel
+      {t("Cancel")}
     </button>
     <button
       type="submit"
@@ -471,11 +473,11 @@ if (fileInputRef.current) {
     >
       {isSubmitting
         ? isEditMode
-          ? "Updating..."
-          : "Saving..."
+          ? t("Saving...")
+          : t("Saving...")
         : isEditMode
-          ? "Update Poetry"
-          : "Save Poetry"}
+          ? t("Save changes")
+          : t("محفوظ کریں")}
     </button>
   </div>
 </form>

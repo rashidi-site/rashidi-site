@@ -1,3 +1,4 @@
+import { useLanguage } from '../../context/useLanguage';
 import { ChangeEvent, FormEvent, useRef, useState } from "react";
 import { createBlogPost, updateBlogPost, uploadBlogImage, type BlogPostItem, type BlogPostFormData } from "../../services/blogService";
 import { slugify } from "../../utils/slugify";
@@ -38,6 +39,7 @@ function getInitialFormData(blog?: BlogPostItem | null): BlogPostFormData {
 }
 
 export default function BlogForm({ blog = null, onSuccess, onCancel }: BlogFormProps) {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState<BlogPostFormData>(() => getInitialFormData(blog));
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string>(blog?.cover_image ?? "");
@@ -167,7 +169,7 @@ export default function BlogForm({ blog = null, onSuccess, onCancel }: BlogFormP
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <div>
           <label htmlFor="blog-title" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Title <span className="text-red-400">*</span>
+            {t("Title")} <span className="text-red-400">*</span>
           </label>
           <input
             id="blog-title"
@@ -184,7 +186,7 @@ export default function BlogForm({ blog = null, onSuccess, onCancel }: BlogFormP
 
         <div>
           <label htmlFor="blog-slug" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Slug
+            {t("Slug")}
           </label>
           <input
             id="blog-slug"
@@ -198,7 +200,7 @@ export default function BlogForm({ blog = null, onSuccess, onCancel }: BlogFormP
 
         <div>
           <label htmlFor="blog-author" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Author <span className="text-red-400">*</span>
+            {t("Author")} <span className="text-red-400">*</span>
           </label>
           <input
             id="blog-author"
@@ -215,7 +217,7 @@ export default function BlogForm({ blog = null, onSuccess, onCancel }: BlogFormP
 
         <div>
           <label htmlFor="blog-category" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Category <span className="text-red-400">*</span>
+            {t("Category")} <span className="text-red-400">*</span>
           </label>
           <input
             id="blog-category"
@@ -232,7 +234,7 @@ export default function BlogForm({ blog = null, onSuccess, onCancel }: BlogFormP
 
         <div>
           <label htmlFor="blog-status" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Status
+            {t("Status")}
           </label>
           <select
             id="blog-status"
@@ -241,15 +243,15 @@ export default function BlogForm({ blog = null, onSuccess, onCancel }: BlogFormP
             disabled={isSubmitting}
             className="w-full cursor-pointer rounded-xl border border-amber-500/20 bg-slate-950/50 px-3 py-3 text-white outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 disabled:cursor-not-allowed disabled:bg-slate-900"
           >
-            <option value="draft">Draft</option>
-            <option value="published">Published</option>
+            <option value="draft">{t("Draft")}</option>
+            <option value="published">{t("Published")}</option>
           </select>
         </div>
       </div>
 
       <div>
         <label htmlFor="blog-excerpt" className="mb-2 block text-sm font-medium text-amber-100/90">
-          Excerpt
+          {t("Excerpt")}
         </label>
         <textarea
           id="blog-excerpt"
@@ -263,7 +265,7 @@ export default function BlogForm({ blog = null, onSuccess, onCancel }: BlogFormP
 
       <div>
         <label htmlFor="blog-content" className="mb-2 block text-sm font-medium text-amber-100/90">
-          Content <span className="text-red-400">*</span>
+          {t("Content")} <span className="text-red-400">*</span>
         </label>
         <textarea
           id="blog-content"
@@ -281,15 +283,15 @@ export default function BlogForm({ blog = null, onSuccess, onCancel }: BlogFormP
       <div className="space-y-3">
         <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-amber-500/20 bg-slate-950/50 px-4 py-3 text-sm font-medium text-amber-200 transition-colors hover:bg-slate-800">
           <input ref={fileInputRef} type="file" accept="image/*" onChange={handleImageChange} className="hidden" />
-          Upload cover image
+          {t("Cover Image")}
         </label>
 
         {previewUrl && (
           <div className="rounded-2xl border border-amber-500/10 bg-slate-900/60 p-4">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-sm font-medium text-amber-100/90">Preview</p>
+              <p className="text-sm font-medium text-amber-100/90">{t("Preview")}</p>
               <button type="button" onClick={removeImage} className="text-sm text-amber-300 transition-colors hover:text-amber-200">
-                Remove
+                {t("ہٹائیں")}
               </button>
             </div>
             <img src={previewUrl} alt="Preview" className="h-48 w-full rounded-xl object-cover" />
@@ -306,16 +308,16 @@ export default function BlogForm({ blog = null, onSuccess, onCancel }: BlogFormP
             disabled={isSubmitting}
             className="h-4 w-4 rounded border-amber-500/20 bg-slate-950 text-amber-500"
           />
-          Featured post
+          {t("منتخب")}
         </label>
       </div>
 
       <div className="flex flex-col-reverse gap-3 border-t border-amber-500/10 pt-4 sm:flex-row sm:justify-end">
         <button type="button" onClick={onCancel} disabled={isSubmitting} className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50">
-          Cancel
+          {t("Cancel")}
         </button>
         <button type="submit" disabled={isSubmitting} className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/30 transition-colors disabled:cursor-not-allowed disabled:opacity-60">
-          {isSubmitting ? "Saving..." : isEditMode ? "Save changes" : "Create post"}
+          {isSubmitting ? t("Saving...") : isEditMode ? t("Save changes") : t("محفوظ کریں")}
         </button>
       </div>
     </form>

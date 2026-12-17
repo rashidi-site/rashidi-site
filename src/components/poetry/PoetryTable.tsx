@@ -1,3 +1,4 @@
+import { useLanguage } from '../../context/useLanguage';
 import { motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import {
@@ -78,6 +79,7 @@ function SortableColumn({
 }
 
 function StatusBadge({ status }: Pick<Poetry, "status">) {
+  const { t } = useLanguage();
   const isPublished = status === "published";
 
   return (
@@ -88,12 +90,13 @@ function StatusBadge({ status }: Pick<Poetry, "status">) {
           : "border-amber-400/20 bg-amber-400/10 text-amber-300"
       }`}
     >
-      {isPublished ? "Published" : "Draft"}
+      {isPublished ? t("Published") : t("Draft")}
     </span>
   );
 }
 
 function FeaturedBadge({ featured }: Pick<Poetry, "featured">) {
+  const { t } = useLanguage();
   return (
     <span
       className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-medium ${
@@ -102,7 +105,7 @@ function FeaturedBadge({ featured }: Pick<Poetry, "featured">) {
           : "border-slate-600 bg-slate-800 text-slate-300"
       }`}
     >
-      {featured ? "Featured" : "Standard"}
+      {featured ? t("منتخب") : "Standard"}
     </span>
   );
 }
@@ -197,6 +200,7 @@ export default function PoetryTable({
   onDelete,
   onPreview,
 }: PoetryTableProps) {
+  const { t } = useLanguage();
   const [sortField, setSortField] = useState<SortField>("created_at");
   const [sortDirection, setSortDirection] =
     useState<SortDirection>("descending");
@@ -259,7 +263,7 @@ export default function PoetryTable({
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-400">
           <ImageOff className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h2 className="mt-5 text-lg font-semibold text-white">کوئی شاعری موجود نہیں</h2>
+        <h2 className="mt-5 text-lg font-semibold text-white">{t("کوئی کلام نہیں ملا")}</h2>
         <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">
           نئی شاعری شامل کریں یا فلٹر تبدیل کریں۔
         </p>
@@ -341,7 +345,7 @@ export default function PoetryTable({
                 />
               </th>
               <th className="px-5 py-4 text-right text-xs font-semibold uppercase tracking-wider text-amber-400">
-                Actions
+                {t("Actions")}
               </th>
             </motion.tr>
           </thead>
@@ -429,8 +433,8 @@ export default function PoetryTable({
             <div className="flex items-start gap-3">
               <PoetryCover poetry={poetryItem} />
               <div className="min-w-0 flex-1">
-                <motion.h2 
-                  className="truncate font-semibold text-amber-200" 
+                <motion.h2
+                  className="truncate font-semibold text-amber-200"
                   style={{ fontFamily: "Noto Nastaliq Urdu, serif" }}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -482,19 +486,19 @@ export default function PoetryTable({
 
             <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-amber-500/10 pt-4 text-sm">
               <div>
-                <dt className="text-xs text-slate-500">Likes</dt>
+                <dt className="text-xs text-slate-500">{t("Likes")}</dt>
                 <dd className="mt-1 font-medium tabular-nums text-slate-200">
                   {poetryItem.likes.toLocaleString()}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Views</dt>
+                <dt className="text-xs text-slate-500">{t("Views")}</dt>
                 <dd className="mt-1 font-medium tabular-nums text-slate-200">
                   {poetryItem.views.toLocaleString()}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Created</dt>
+                <dt className="text-xs text-slate-500">{t("Date")}</dt>
                 <dd className="mt-1 font-medium text-slate-200">
                   {formatDate(poetryItem.created_at)}
                 </dd>

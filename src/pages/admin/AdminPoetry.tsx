@@ -1,4 +1,5 @@
-﻿import { motion } from "framer-motion";
+import { useLanguage } from '../../context/useLanguage';
+import { motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pen, Plus, LogOut, X } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -11,6 +12,7 @@ import { deletePoetry, getAllPoetry, getPoetryCategories } from "../../services/
 import type { Poetry } from "../../types/poetry";
 
 export default function AdminPoetry() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [poems, setPoems] = useState<Poetry[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
@@ -177,10 +179,9 @@ export default function AdminPoetry() {
                 className="text-2xl font-bold text-amber-400"
                 style={{ fontFamily: "Noto Nastaliq Urdu, serif" }}
               >
-                شاعری انتظام
+                {t("شاعری")}
               </h1>
-              <p className="text-sm text-amber-200/60">Manage poetry entries</p>
-            </div>
+              </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -191,7 +192,7 @@ export default function AdminPoetry() {
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 px-4 py-2.5 font-semibold text-slate-950 shadow-lg shadow-amber-500/30"
             >
               <Plus className="h-5 w-5" />
-              Add Poetry
+              {t("Add Poetry")}
             </motion.button>
 
             <motion.button
@@ -201,7 +202,7 @@ export default function AdminPoetry() {
               className="inline-flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-2.5 font-semibold text-red-400 transition-colors hover:bg-red-500/20"
             >
               <LogOut className="h-5 w-5" />
-              Logout
+              {t("Logout")}
             </motion.button>
           </div>
         </header>
@@ -249,7 +250,7 @@ export default function AdminPoetry() {
             <div className="flex items-center justify-between border-b border-amber-500/10 px-6 py-4">
               <div>
                 <h2 className="text-xl font-semibold text-amber-400">
-                  {editingPoem ? "Edit poetry" : "Add poetry"}
+                  {editingPoem ? t("Edit") : t("Add Poetry")}
                 </h2>
                 <p className="text-sm text-slate-400">
                   {editingPoem

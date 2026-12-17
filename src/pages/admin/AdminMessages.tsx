@@ -1,3 +1,4 @@
+import { useLanguage } from '../../context/useLanguage';
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { useNavigate } from 'react-router-dom';
@@ -7,6 +8,7 @@ import { deleteMessage, getMessages, markMessageAsRead } from '../../services/me
 import type { MessageItem } from '../../services/messageService';
 
 export default function AdminMessages() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedMessage, setSelectedMessage] = useState<MessageItem | null>(null);
@@ -99,10 +101,9 @@ export default function AdminMessages() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-amber-400" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-                پیغامات
+                {t("Messages")}
               </h1>
-              <p className="text-amber-200/60 text-sm">Contact Messages</p>
-            </div>
+              </div>
           </div>
           <motion.button
             whileHover={{ scale: 1.02 }}
@@ -111,7 +112,7 @@ export default function AdminMessages() {
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 transition-colors"
           >
             <LogOut className="w-5 h-5" />
-            Logout
+            {t("Logout")}
           </motion.button>
         </div>
       </div>
@@ -136,13 +137,13 @@ export default function AdminMessages() {
           {/* Message List */}
           <div className="lg:col-span-1 rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-amber-500/10 overflow-hidden">
             <div className="p-4 bg-amber-500/10 border-b border-amber-500/10">
-              <p className="text-amber-400 font-semibold">{filteredMessages.length} Messages</p>
+              <p className="text-amber-400 font-semibold">{filteredMessages.length} {t("Messages")}</p>
             </div>
             <div className="divide-y divide-amber-500/10 max-h-[500px] overflow-y-auto">
               {loading ? (
                 <div className="p-4 text-sm text-amber-200/70">Loading messages…</div>
               ) : filteredMessages.length === 0 ? (
-                <div className="p-4 text-sm text-amber-200/70">No messages found.</div>
+                <div className="p-4 text-sm text-amber-200/70">{t("No messages found.")}</div>
               ) : filteredMessages.map((msg, index) => (
                 <motion.div key={msg.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: index * 0.05 }} role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter") void handleSelectMessage(msg)}} onClick={() => void handleSelectMessage(msg)} className={`cursor-pointer p-4 transition-colors ${selectedMessage?.id === msg.id ? 'bg-amber-500/10' : 'hover:bg-amber-500/5'}`}>
                   <div className="mb-2 flex items-center justify-between">
@@ -207,10 +208,9 @@ export default function AdminMessages() {
               <div className="text-center py-12">
                 <Mail className="w-12 h-12 text-amber-400/30 mx-auto mb-4" />
                 <p className="text-amber-200/60" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-                  پیغام منتخب کریں
+                  {t("Select a message to view")}
                 </p>
-                <p className="text-amber-100/40 text-sm">Select a message to view</p>
-              </div>
+                </div>
             )}
           </div>
         </div>

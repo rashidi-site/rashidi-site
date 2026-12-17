@@ -1,3 +1,4 @@
+import { useLanguage } from '../../context/useLanguage';
 import { ChangeEvent, FormEvent, useRef, useState } from "react";
 import { createGalleryItem, updateGalleryItem, uploadGalleryImage } from "../../services/galleryService";
 import type { GalleryItem } from "../../types/gallery";
@@ -32,6 +33,7 @@ function getInitialFormData(gallery?: GalleryItem | null) {
 }
 
 export default function GalleryForm({ gallery = null, onSuccess, onCancel }: GalleryFormProps) {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState(() => getInitialFormData(gallery));
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string>(gallery?.src ?? "");
@@ -169,7 +171,7 @@ export default function GalleryForm({ gallery = null, onSuccess, onCancel }: Gal
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <div>
           <label htmlFor="gallery-title" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Title <span className="text-red-400">*</span>
+            {t("Title")} <span className="text-red-400">*</span>
           </label>
           <input
             id="gallery-title"
@@ -190,7 +192,7 @@ export default function GalleryForm({ gallery = null, onSuccess, onCancel }: Gal
 
         <div>
           <label htmlFor="gallery-category" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Category <span className="text-red-400">*</span>
+            {t("Category")} <span className="text-red-400">*</span>
           </label>
           <input
             id="gallery-category"
@@ -211,7 +213,7 @@ export default function GalleryForm({ gallery = null, onSuccess, onCancel }: Gal
 
         <div className="md:col-span-2">
           <label htmlFor="gallery-description" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Description
+            {t("Description")}
           </label>
           <textarea
             id="gallery-description"
@@ -225,7 +227,7 @@ export default function GalleryForm({ gallery = null, onSuccess, onCancel }: Gal
 
         <div>
           <label htmlFor="gallery-status" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Status
+            {t("Status")}
           </label>
           <select
             id="gallery-status"
@@ -234,8 +236,8 @@ export default function GalleryForm({ gallery = null, onSuccess, onCancel }: Gal
             disabled={isSubmitting}
             className="w-full cursor-pointer rounded-xl border border-amber-500/20 bg-slate-950/50 px-3 py-3 text-white outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 disabled:cursor-not-allowed disabled:bg-slate-900"
           >
-            <option value="draft">Draft</option>
-            <option value="published">Published</option>
+            <option value="draft">{t("Draft")}</option>
+            <option value="published">{t("Published")}</option>
           </select>
         </div>
       </div>
@@ -251,7 +253,7 @@ export default function GalleryForm({ gallery = null, onSuccess, onCancel }: Gal
             disabled={isSubmitting}
             className="hidden"
           />
-          Upload Image <span className="text-red-400">*</span>
+          {t("Upload Image")} <span className="text-red-400">*</span>
         </label>
         {errors.image_url && (
           <p className="text-sm text-red-400">{errors.image_url}</p>
@@ -260,9 +262,9 @@ export default function GalleryForm({ gallery = null, onSuccess, onCancel }: Gal
         {previewUrl && (
           <div className="rounded-2xl border border-amber-500/10 bg-slate-900/60 p-4">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-sm font-medium text-amber-100/90">Preview</p>
+              <p className="text-sm font-medium text-amber-100/90">{t("Preview")}</p>
               <button type="button" onClick={removeImage} className="text-sm text-amber-300 transition-colors hover:text-amber-200">
-                Remove
+                {t("ہٹائیں")}
               </button>
             </div>
             <img src={previewUrl} alt="Preview" className="h-48 w-full rounded-xl object-cover" />
@@ -279,7 +281,7 @@ export default function GalleryForm({ gallery = null, onSuccess, onCancel }: Gal
             disabled={isSubmitting}
             className="h-4 w-4 rounded border-amber-500/20 bg-slate-950 text-amber-500"
           />
-          Featured image
+          {t("منتخب")}
         </label>
       </div>
 
@@ -290,14 +292,14 @@ export default function GalleryForm({ gallery = null, onSuccess, onCancel }: Gal
           disabled={isSubmitting}
           className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Cancel
+          {t("Cancel")}
         </button>
         <button
           type="submit"
           disabled={isSubmitting}
           className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/30 transition-colors disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isSubmitting ? "Saving..." : isEditMode ? "Save changes" : "Upload image"}
+          {isSubmitting ? t("Saving...") : isEditMode ? t("Save changes") : t("Upload Image")}
         </button>
       </div>
     </form>

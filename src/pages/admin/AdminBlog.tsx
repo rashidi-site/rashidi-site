@@ -1,3 +1,4 @@
+import { useLanguage } from '../../context/useLanguage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -17,6 +18,7 @@ function formatDate(value: string): string {
 }
 
 export default function AdminBlog() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
@@ -141,10 +143,9 @@ export default function AdminBlog() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-amber-400" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-                بلاگ انتظام
+                {t("بلاگ")}
               </h1>
-              <p className="text-sm text-amber-200/60">Manage Blog Posts</p>
-            </div>
+              </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <motion.button
@@ -154,7 +155,7 @@ export default function AdminBlog() {
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 px-4 py-2.5 font-semibold text-slate-950 shadow-lg shadow-amber-500/30"
             >
               <Plus className="h-5 w-5" />
-              New Post
+              {t("New Blog Post")}
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.02 }}
@@ -163,7 +164,7 @@ export default function AdminBlog() {
               className="inline-flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-2.5 font-semibold text-red-400 transition-colors hover:bg-red-500/20"
             >
               <LogOut className="h-5 w-5" />
-              Logout
+              {t("Logout")}
             </motion.button>
           </div>
         </div>
@@ -200,7 +201,7 @@ export default function AdminBlog() {
             onChange={(e) => setSelectedCategory(e.target.value)}
             className="cursor-pointer appearance-none rounded-xl border border-amber-500/20 bg-slate-900/50 px-4 py-3 text-white outline-none backdrop-blur transition-colors focus:border-amber-500 md:w-48"
           >
-            <option value="">All Categories</option>
+            <option value="">{t("تمام زمرے")}</option>
             {categories.map((cat) => (
               <option key={cat} value={cat}>
                 {cat}
@@ -215,12 +216,12 @@ export default function AdminBlog() {
           <table className="w-full">
             <thead className="bg-amber-500/10">
               <tr>
-                <th className="px-6 py-4 text-left font-semibold text-amber-400">Title</th>
-                <th className="px-6 py-4 text-left font-semibold text-amber-400">Category</th>
-                <th className="px-6 py-4 text-left font-semibold text-amber-400">Status</th>
-                <th className="px-6 py-4 text-left font-semibold text-amber-400">Date</th>
-                <th className="px-6 py-4 text-left font-semibold text-amber-400">Views</th>
-                <th className="px-6 py-4 text-right font-semibold text-amber-400">Actions</th>
+                <th className="px-6 py-4 text-left font-semibold text-amber-400">{t("Title")}</th>
+                <th className="px-6 py-4 text-left font-semibold text-amber-400">{t("Category")}</th>
+                <th className="px-6 py-4 text-left font-semibold text-amber-400">{t("Status")}</th>
+                <th className="px-6 py-4 text-left font-semibold text-amber-400">{t("Date")}</th>
+                <th className="px-6 py-4 text-left font-semibold text-amber-400">{t("Views")}</th>
+                <th className="px-6 py-4 text-right font-semibold text-amber-400">{t("Actions")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-amber-500/10">
@@ -233,7 +234,7 @@ export default function AdminBlog() {
               ) : filteredPosts.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-6 py-8 text-center text-amber-200/70">
-                    No posts found.
+                    {t("فی الحال کوئی مضمون موجود نہیں۔")}
                   </td>
                 </tr>
               ) : (
@@ -267,7 +268,7 @@ export default function AdminBlog() {
                           </span>
                           {post.featured && (
                             <span className="ml-2 rounded-full bg-amber-500/20 px-2 py-0.5 text-xs text-amber-300">
-                              Featured
+                              {t("منتخب")}
                             </span>
                           )}
                         </div>
@@ -277,11 +278,11 @@ export default function AdminBlog() {
                     <td className="px-6 py-4">
                       {post.status === 'published' ? (
                         <span className="rounded-full bg-emerald-500/10 px-2 py-1 text-xs text-emerald-400">
-                          Published
+                          {t("Published")}
                         </span>
                       ) : (
                         <span className="rounded-full bg-amber-500/10 px-2 py-1 text-xs text-amber-400/60">
-                          Draft
+                          {t("Draft")}
                         </span>
                       )}
                     </td>
@@ -322,7 +323,7 @@ export default function AdminBlog() {
             <div className="flex items-center justify-between border-b border-amber-500/10 px-6 py-4">
               <div>
                 <h2 className="text-xl font-semibold text-amber-400">
-                  {editingPost ? 'Edit blog post' : 'Create new post'}
+                  {editingPost ? t("Edit") : t("New Blog Post")}
                 </h2>
                 <p className="text-sm text-slate-400">
                   {editingPost

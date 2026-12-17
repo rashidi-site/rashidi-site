@@ -1,3 +1,4 @@
+import { useLanguage } from '../../context/useLanguage';
 import { motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ImageOff, Pencil, Trash2 } from "lucide-react";
@@ -56,6 +57,7 @@ function SortableColumn({ field, label, activeField, direction, onSort }: Sortab
 }
 
 function StatusBadge({ status }: Pick<Quote, "status">) {
+  const { t } = useLanguage();
   const isPublished = status === "published";
 
   return (
@@ -66,12 +68,13 @@ function StatusBadge({ status }: Pick<Quote, "status">) {
           : "border-amber-400/20 bg-amber-400/10 text-amber-300"
       }`}
     >
-      {isPublished ? "Published" : "Draft"}
+      {isPublished ? t("Published") : t("Draft")}
     </span>
   );
 }
 
 function FeaturedBadge({ featured }: Pick<Quote, "featured">) {
+  const { t } = useLanguage();
   return (
     <span
       className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-medium ${
@@ -80,7 +83,7 @@ function FeaturedBadge({ featured }: Pick<Quote, "featured">) {
           : "border-slate-600 bg-slate-800 text-slate-300"
       }`}
     >
-      {featured ? "Featured" : "Standard"}
+      {featured ? t("منتخب") : "Standard"}
     </span>
   );
 }
@@ -161,6 +164,7 @@ function TableSkeleton() {
 }
 
 export default function QuoteTable({ quotes, loading = false, onEdit, onDelete }: QuoteTableProps) {
+  const { t } = useLanguage();
   const [sortField, setSortField] = useState<SortField>("created_at");
   const [sortDirection, setSortDirection] = useState<SortDirection>("descending");
 
@@ -213,7 +217,7 @@ export default function QuoteTable({ quotes, loading = false, onEdit, onDelete }
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-400">
           <ImageOff className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h2 className="mt-5 text-lg font-semibold text-white">No quotes yet</h2>
+        <h2 className="mt-5 text-lg font-semibold text-white">{t("کوئی اقتباس نہیں ملا۔")}</h2>
         <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">Add a new quote or adjust your filters.</p>
       </div>
     );
@@ -246,7 +250,7 @@ export default function QuoteTable({ quotes, loading = false, onEdit, onDelete }
               <th className="px-5 py-4 text-left">
                 <SortableColumn field="created_at" label="Date" activeField={sortField} direction={sortDirection} onSort={handleSort} />
               </th>
-              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-amber-400">Actions</th>
+              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-amber-400">{t("Actions")}</th>
             </motion.tr>
           </thead>
           <tbody className="divide-y divide-amber-500/10">
@@ -309,8 +313,8 @@ export default function QuoteTable({ quotes, loading = false, onEdit, onDelete }
               <span className="rounded-full border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-slate-300">{quote.category}</span>
             </div>
             <div className="mt-3 flex items-center gap-4 text-sm text-slate-400">
-              <span>{quote.likes} likes</span>
-              <span>{quote.views} views</span>
+              <span>{quote.likes} {t("Likes")}</span>
+              <span>{quote.views} {t("Views")}</span>
               <span>{formatDate(quote.created_at)}</span>
             </div>
           </div>

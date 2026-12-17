@@ -1,3 +1,4 @@
+import { useLanguage } from '../../context/useLanguage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -9,6 +10,7 @@ import DeleteGalleryModal from '../../components/gallery/DeleteGalleryModal';
 import type { GalleryItem } from '../../types/gallery';
 
 export default function AdminGallery() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
@@ -139,10 +141,9 @@ export default function AdminGallery() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-amber-400" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-                گیلری انتظام
+                {t("گیلری")}
               </h1>
-              <p className="text-sm text-amber-200/60">Manage Gallery</p>
-            </div>
+              </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <motion.button
@@ -152,7 +153,7 @@ export default function AdminGallery() {
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 px-4 py-2.5 font-semibold text-slate-950 shadow-lg shadow-amber-500/30"
             >
               <Upload className="h-5 w-5" />
-              Upload Image
+              {t("Upload Image")}
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.02 }}
@@ -161,7 +162,7 @@ export default function AdminGallery() {
               className="inline-flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-2.5 font-semibold text-red-400 transition-colors hover:bg-red-500/20"
             >
               <LogOut className="h-5 w-5" />
-              Logout
+              {t("Logout")}
             </motion.button>
           </div>
         </div>
@@ -198,7 +199,7 @@ export default function AdminGallery() {
             onChange={(e) => setSelectedCategory(e.target.value)}
             className="cursor-pointer appearance-none rounded-xl border border-amber-500/20 bg-slate-900/50 px-4 py-3 text-white outline-none backdrop-blur transition-colors focus:border-amber-500 md:w-48"
           >
-            <option value="">All Categories</option>
+            <option value="">{t("تمام زمرے")}</option>
             {categories.map((cat) => (
               <option key={cat} value={cat}>
                 {cat}
@@ -217,7 +218,7 @@ export default function AdminGallery() {
           </div>
         ) : filteredImages.length === 0 ? (
           <div className="rounded-3xl border border-amber-500/20 bg-slate-900/60 p-10 text-center text-amber-200/70">
-            No images found.
+            {t("فی الحال کوئی تصویر موجود نہیں۔")}
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
@@ -238,9 +239,9 @@ export default function AdminGallery() {
                     <p className="text-xs text-amber-200/60">{image.category}</p>
                     <p className="mt-1 text-xs text-amber-200/40">
                       {image.status === 'published' ? (
-                        <span className="text-emerald-400">Published</span>
+                        <span className="text-emerald-400">{t("Published")}</span>
                       ) : (
-                        <span className="text-amber-400/60">Draft</span>
+                        <span className="text-amber-400/60">{t("Draft")}</span>
                       )}
                     </p>
                   </div>
@@ -276,7 +277,7 @@ export default function AdminGallery() {
             <div className="flex items-center justify-between border-b border-amber-500/10 px-6 py-4">
               <div>
                 <h2 className="text-xl font-semibold text-amber-400">
-                  {editingItem ? 'Edit gallery item' : 'Upload new image'}
+                  {editingItem ? t("Edit") : t("Upload Image")}
                 </h2>
                 <p className="text-sm text-slate-400">
                   {editingItem ? 'Update the gallery entry and its metadata.' : 'Add a new image to the gallery.'}

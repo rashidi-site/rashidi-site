@@ -1,3 +1,4 @@
+import { useLanguage } from '../../context/useLanguage';
 import { ChangeEvent, FormEvent, useRef, useState } from "react";
 import { createQuote, updateQuote, uploadQuoteImage } from "../../services/quoteService";
 import type { Quote, QuoteFormData } from "../../types/quotes";
@@ -38,6 +39,7 @@ function getInitialFormData(quote?: Quote | null): QuoteFormData {
 }
 
 export default function QuoteForm({ quote = null, categories, onSuccess, onCancel }: QuoteFormProps) {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState<QuoteFormData>(() => getInitialFormData(quote));
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string>(quote?.cover_image ?? "");
@@ -183,7 +185,7 @@ export default function QuoteForm({ quote = null, categories, onSuccess, onCance
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <div className="md:col-span-2">
           <label htmlFor="quote-text" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Quote <span className="text-red-400">*</span>
+            {t("اقتباس")} <span className="text-red-400">*</span>
           </label>
           <textarea
             id="quote-text"
@@ -200,7 +202,7 @@ export default function QuoteForm({ quote = null, categories, onSuccess, onCance
 
         <div>
           <label htmlFor="quote-author" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Author <span className="text-red-400">*</span>
+            {t("Author")} <span className="text-red-400">*</span>
           </label>
           <input
             id="quote-author"
@@ -217,7 +219,7 @@ export default function QuoteForm({ quote = null, categories, onSuccess, onCance
 
         <div>
           <label htmlFor="quote-category" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Category <span className="text-red-400">*</span>
+            {t("Category")} <span className="text-red-400">*</span>
           </label>
           <select
             id="quote-category"
@@ -228,7 +230,7 @@ export default function QuoteForm({ quote = null, categories, onSuccess, onCance
             disabled={isSubmitting}
             className="w-full rounded-xl border border-amber-500/20 bg-slate-950/50 px-3 py-3 text-white outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 disabled:cursor-not-allowed disabled:bg-slate-900"
           >
-            <option value="">Select a category</option>
+            <option value="">{t("Select a category")}</option>
             {categories.map((category) => (
               <option key={category} value={category}>
                 {category}
@@ -240,7 +242,7 @@ export default function QuoteForm({ quote = null, categories, onSuccess, onCance
 
         <div>
           <label htmlFor="quote-source" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Source
+            {t("Source")}
           </label>
           <input
             id="quote-source"
@@ -254,7 +256,7 @@ export default function QuoteForm({ quote = null, categories, onSuccess, onCance
 
         <div>
           <label htmlFor="quote-status" className="mb-2 block text-sm font-medium text-amber-100/90">
-            Status
+            {t("Status")}
           </label>
           <select
             id="quote-status"
@@ -263,8 +265,8 @@ export default function QuoteForm({ quote = null, categories, onSuccess, onCance
             disabled={isSubmitting}
             className="w-full rounded-xl border border-amber-500/20 bg-slate-950/50 px-3 py-3 text-white outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 disabled:cursor-not-allowed disabled:bg-slate-900"
           >
-            <option value="draft">Draft</option>
-            <option value="published">Published</option>
+            <option value="draft">{t("Draft")}</option>
+            <option value="published">{t("Published")}</option>
           </select>
         </div>
       </div>
@@ -272,7 +274,7 @@ export default function QuoteForm({ quote = null, categories, onSuccess, onCance
       <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-amber-500/10 bg-slate-900/60 p-4">
         <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-amber-500/20 bg-slate-950/60 px-3 py-2 text-sm font-medium text-amber-200 transition-colors hover:bg-slate-800">
           <input ref={fileInputRef} type="file" accept="image/*" onChange={handleImageChange} className="hidden" />
-          Upload cover image
+          {t("Cover Image")}
         </label>
 
         <label className="inline-flex items-center gap-2 text-sm text-slate-400">
@@ -283,16 +285,16 @@ export default function QuoteForm({ quote = null, categories, onSuccess, onCance
             disabled={isSubmitting}
             className="h-4 w-4 rounded border-amber-500/20 bg-slate-950 text-amber-500"
           />
-          Featured quote
+          {t("منتخب")}
         </label>
       </div>
 
       {previewUrl && (
         <div className="rounded-2xl border border-amber-500/10 bg-slate-900/60 p-4">
           <div className="mb-3 flex items-center justify-between">
-            <p className="text-sm font-medium text-amber-100/90">Preview</p>
+            <p className="text-sm font-medium text-amber-100/90">{t("Preview")}</p>
             <button type="button" onClick={removeImage} className="text-sm text-amber-300 transition-colors hover:text-amber-200">
-              Remove
+              {t("ہٹائیں")}
             </button>
           </div>
           <img src={previewUrl} alt="Preview" className="h-48 w-full rounded-xl object-cover" />
@@ -301,10 +303,10 @@ export default function QuoteForm({ quote = null, categories, onSuccess, onCance
 
       <div className="flex flex-col-reverse gap-3 border-t border-amber-500/10 pt-4 sm:flex-row sm:justify-end">
         <button type="button" onClick={onCancel} disabled={isSubmitting} className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50">
-          Cancel
+          {t("Cancel")}
         </button>
         <button type="submit" disabled={isSubmitting} className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/30 transition-colors disabled:cursor-not-allowed disabled:opacity-60">
-          {isSubmitting ? "Saving..." : quote ? "Save changes" : "Create quote"}
+          {isSubmitting ? t("Saving...") : quote ? t("Save changes") : t("محفوظ کریں")}
         </button>
       </div>
     </form>

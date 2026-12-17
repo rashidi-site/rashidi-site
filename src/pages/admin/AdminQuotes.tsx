@@ -1,3 +1,4 @@
+import { useLanguage } from '../../context/useLanguage';
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pen, Plus, LogOut, X } from "lucide-react";
@@ -11,6 +12,7 @@ import { deleteQuote, getAllQuotes, getQuoteCategories } from "../../services/qu
 import type { Quote } from "../../types/quotes";
 
 export default function AdminQuotes() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
@@ -157,10 +159,9 @@ export default function AdminQuotes() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-amber-400" style={{ fontFamily: "Noto Nastaliq Urdu, serif" }}>
-                اقتباس انتظام
+                {t("اقتباسات")}
               </h1>
-              <p className="text-sm text-amber-200/60">Manage Islamic quotes</p>
-            </div>
+              </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -171,7 +172,7 @@ export default function AdminQuotes() {
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 px-4 py-2.5 font-semibold text-slate-950 shadow-lg shadow-amber-500/30"
             >
               <Plus className="h-5 w-5" />
-              Add Quote
+              {t("Add Quote")}
             </motion.button>
 
             <motion.button
@@ -181,7 +182,7 @@ export default function AdminQuotes() {
               className="inline-flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-2.5 font-semibold text-red-400 transition-colors hover:bg-red-500/20"
             >
               <LogOut className="h-5 w-5" />
-              Logout
+              {t("Logout")}
             </motion.button>
           </div>
         </header>
@@ -217,7 +218,7 @@ export default function AdminQuotes() {
           >
             <div className="flex items-center justify-between border-b border-amber-500/10 px-6 py-4">
               <div>
-                <h2 className="text-xl font-semibold text-amber-400">{editingQuote ? "Edit quote" : "Add quote"}</h2>
+                <h2 className="text-xl font-semibold text-amber-400">{editingQuote ? t("Edit") : t("Add Quote")}</h2>
                 <p className="text-sm text-slate-400">{editingQuote ? "Update the quote entry and its metadata." : "Create a new Islamic quote entry for the website."}</p>
               </div>
 
