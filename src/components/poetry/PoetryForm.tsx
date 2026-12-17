@@ -220,7 +220,7 @@ if (fileInputRef.current) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto w-full max-w-4xl space-y-6"
+      className="poetry-form mx-auto w-full max-w-4xl space-y-6"
       noValidate
     >
       {submitError && (

@@ -25,6 +25,31 @@
 .day :is(.text-green-400,.text-emerald-400) {color:#166345}
 .day .text-red-400 {color:#a42525}
 .night {color-scheme:dark}
+.poetry-form {
+  --field-bg:#1e293b;
+  --field-text:#f8fafc;
+  --field-hint:#cbd5e1;
+  --field-border:#94a3b8;
+  --field-focus:#fbbf24;
+  --color-white:#fff;
+}
+.day .poetry-form {
+  --field-bg:#fff;
+  --field-text:#18181b;
+  --field-hint:#52525b;
+  --field-border:#71717a;
+  --field-focus:#854d0e;
+}
+.poetry-form label {color:var(--field-text)}
+.poetry-form :is(input:not([type=checkbox]),textarea,select,option) {
+  background-color:var(--field-bg);
+  color:var(--field-text);
+  caret-color:currentColor;
+  border-color:var(--field-border);
+}
+.poetry-form :is(input,textarea)::placeholder {color:var(--field-hint);opacity:1}
+.poetry-form :is(input,textarea,select):focus {outline:2px solid var(--field-focus);outline-offset:2px}
+.night .poetry-form .text-red-600:not(button) {color:#fca5a5}
 html {scroll-padding-top:6rem}
 body {overflow-wrap:anywhere}
 #root {overflow-x:clip}
