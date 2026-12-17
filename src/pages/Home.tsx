@@ -136,12 +136,12 @@ export default function Home() {
 
             <h1 className="mb-6 text-[clamp(1.8rem,8vw,3rem)] font-bold leading-[2.2] md:text-7xl lg:text-8xl" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
               <span className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
-                عبدالواحد راشدی
+                خوش آمدید
               </span>
             </h1>
 
             <p className="mx-auto mb-8 max-w-2xl text-xl text-amber-200/80 md:text-2xl" style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}>
-              اردو شاعری اور اسلامی اقتباسات کا حسین ذخیرہ
+              آئیے، اردو شاعری اور اسلامی اقتباسات کی اس محفل میں کچھ دیر ٹھہریے
             </p>
 
             <p dir="ltr" className="mx-auto mb-8 max-w-xl text-base text-amber-100/60">

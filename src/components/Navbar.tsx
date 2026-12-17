@@ -70,7 +70,7 @@ export default function Navbar() {
                   className="text-base sm:text-xl font-bold bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 bg-clip-text text-transparent"
                   style={{ fontFamily: 'Noto Nastaliq Urdu, serif' }}
                 >
-                  عبدالواحد راشدی
+                  صدائے دل
                 </h1>
                 <p className="hidden xl:block text-xs text-amber-200/60 tracking-wider">URDU POETRY & ISLAMIC QUOTES</p>
               </div>
